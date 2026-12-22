@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gabo Services | Settings</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="../screens/adaptive.css?v=1">
+  <link rel="stylesheet" href="../help-tooltips.css?v=1">
+  <script src="script.js?v=2" defer></script>
+  <link rel="stylesheet" href="../workspace-nav.css?v=3">
+  <link rel="stylesheet" href="../ui-preferences.css?v=4">
+<link rel="icon" href="../../../coldwhiteagle.jpg" type="image/jpeg">
+<link rel="stylesheet" href="../../../preview-chrome.css">
+<script src="../../../preview-chrome.js" defer></script>
+</head>
+<body>
+  <main class="settings-page">
+    <header class="settings-header">
+      <a class="brand" href="../">Gabo Services</a>
+      <a class="back-link" href="../">← Workspace</a>
+    </header>
+
+    <section class="settings-hero">
+      <p class="eyebrow">Account controls</p>
+      <h1>Settings</h1>
+      <p>Explore sample visibility settings. Changes stay in this browser and do not share any information with recruiters.</p>
+    </section>
+
+    <form class="settings-layout" id="settings-form">
+      <section class="settings-panel" id="privacy" aria-labelledby="visibility-title">
+        <div class="panel-heading">
+          <div><p class="eyebrow">Privacy &amp; consent</p><h2 id="visibility-title">Recruiter visibility</h2></div>
+          <span class="status-badge private">Private by default</span>
+        </div>
+        <p class="visibility-intro">Your basic recruiter profile shows professional achievement titles only. Contact information and every additional section require your permission.</p>
+
+        <label class="toggle-row">
+          <span><strong>Allow recruiters to view Resume</strong><small>Share the professional résumé generated from approved Profile sections.</small></span>
+          <input type="checkbox" name="shareResume"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b>
+        </label>
+        <label class="toggle-row">
+          <span><strong>Allow recruiters to view your Picture</strong><small>Your photograph remains hidden unless you turn this permission on.</small></span>
+          <input type="checkbox" name="sharePicture"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b>
+        </label>
+        <label class="toggle-row">
+          <span><strong>Allow recruiters to view Location</strong><small>Share only the location precision you approve.</small></span>
+          <input type="checkbox" name="shareLocation"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b>
+        </label>
+        <label class="toggle-row">
+          <span><strong>Allow recruiters to view Contact Information</strong><small>This master permission must be ON before any approved contact field becomes visible.</small></span>
+          <input type="checkbox" name="shareContact"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b>
+        </label>
+        <section class="contact-visibility" aria-labelledby="contact-information-title">
+          <div class="contact-heading"><div><p class="eyebrow">Contact information</p><h3 id="contact-information-title">Choose what recruiters may view</h3><p>Enter only the information you want saved in this browser. Every field remains private until both its View control and the master contact permission are ON.</p></div><span class="contact-access-state" id="contact-access-state">Recruiter access OFF</span></div>
+          <div class="contact-fields">
+            <div class="contact-field-row">
+              <label for="contact-first-name"><strong>First name</strong><small>Your preferred first or professional name.</small></label>
+              <input id="contact-first-name" name="contactFirstName" type="text" maxlength="80" autocomplete="given-name" placeholder="Example: Gabo">
+              <label class="field-toggle"><input type="checkbox" name="showFirstName"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b><span class="sr-only">Allow recruiters to view first name</span></label>
+            </div>
+            <div class="contact-field-row">
+              <label for="contact-last-name"><strong>Last name</strong><small>Your family or last name.</small></label>
+              <input id="contact-last-name" name="contactLastName" type="text" maxlength="80" autocomplete="family-name" placeholder="Example: García">
+              <label class="field-toggle"><input type="checkbox" name="showLastName"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b><span class="sr-only">Allow recruiters to view last name</span></label>
+            </div>
+            <div class="contact-field-row">
+              <label for="contact-address"><strong>Address</strong><small>Use only the location precision you are comfortable sharing.</small></label>
+              <input id="contact-address" name="contactAddress" type="text" maxlength="180" autocomplete="street-address" placeholder="Example: Guayaquil, Ecuador">
+              <label class="field-toggle"><input type="checkbox" name="showAddress"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b><span class="sr-only">Allow recruiters to view address</span></label>
+            </div>
+            <div class="contact-field-row">
+              <label for="contact-phone"><strong>Phone number</strong><small>Your recruiter contact telephone number.</small></label>
+              <input id="contact-phone" name="contactPhone" type="tel" maxlength="40" autocomplete="tel" placeholder="Example: +593 99 123 4567">
+              <label class="field-toggle"><input type="checkbox" name="showPhone"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b><span class="sr-only">Allow recruiters to view phone number</span></label>
+            </div>
+            <div class="contact-field-row">
+              <label for="contact-email"><strong>Email</strong><small>Your approved professional contact email.</small></label>
+              <input id="contact-email" name="contactEmail" type="email" maxlength="160" autocomplete="email" placeholder="Example: name@example.com">
+              <label class="field-toggle"><input type="checkbox" name="showEmail"><span class="switch" aria-hidden="true"></span><b class="switch-state">OFF</b><span class="sr-only">Allow recruiters to view email</span></label>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <footer class="settings-actions">
+        <button class="primary-button" type="submit">Save settings</button>
+      </footer>
+    </form>
+  </main>
+  <div class="toast" id="settings-toast" role="status" aria-live="polite" hidden></div>
+  <script src="../screens/adaptive.js?v=1" defer></script>
+  <script src="../help-tooltips.js?v=1" defer></script>
+  <script src="../workspace-nav.js?v=3" defer></script>
+  <script src="../ui-preferences.js?v=4" defer></script>
+</body>
+</html>

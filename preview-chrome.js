@@ -1,0 +1,20 @@
+(() => {
+  "use strict";
+  const scriptUrl = new URL(document.currentScript.src);
+  const home = new URL("index.html", scriptUrl);
+  const workspaces = new URL("index.html#plans", scriptUrl);
+  const bar = document.createElement("nav");
+  bar.className = "preview-bar";
+  bar.setAttribute("aria-label", "Preview navigation");
+  const label = document.createElement("span");
+  label.textContent = "Interactive preview · Sample data only";
+  const change = document.createElement("a");
+  change.href = workspaces.href;
+  change.textContent = "Change workspace";
+  const exit = document.createElement("a");
+  exit.href = home.href;
+  exit.textContent = "Exit preview";
+  bar.append(label, change, exit);
+  document.body.prepend(bar);
+  document.body.classList.add("dashboard-preview");
+})();

@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <title>Gabo Services | Unified HR Platform & Dashboards</title>
+
+  <meta
+    name="description"
+    content="A unified Gabo Services experience connecting HR recruitment, onboarding, talent, and role-based dashboard concepts."
+  >
+
+  <meta name="theme-color" content="#153f36">
+
+  <!--
+    The white eagle, navy field, and gold detailing convey dependable remote
+    administrative support while echoing the site's blue, cream, and gold palette.
+  -->
+  <link rel="icon" href="coldwhiteagle.jpg" type="image/jpeg">
+  <link rel="apple-touch-icon" href="coldwhiteagle.jpg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="brand-theme.css">
+  <link rel="stylesheet" href="screens/adaptive.css?v=1">
+<style>
+/* Language and theme controls */
+.ui-preferences{display:flex;align-items:center;gap:7px;z-index:50}
+.ui-toggle{min-width:44px;height:34px;padding:0 10px;border:1px solid var(--line,#d8dee3);border-radius:9px;background:var(--white,#fff);color:var(--ink,#1b2b38);font:700 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(20,35,48,.08);transition:background .2s,color .2s,border-color .2s}
+.ui-toggle:hover,.ui-toggle:focus-visible{border-color:var(--orange,#ed7338);outline:2px solid transparent;box-shadow:0 0 0 3px rgba(237,115,56,.18)}
+html[data-theme="dark"]{color-scheme:dark;--ink:#ecf2f5;--muted:#aebbc4;--line:#3a4b58;--canvas:#121b22;--white:#1d2a34;--nav:#17232d;--nav2:#101920;--orange-soft:#3a291f;--shadow:0 8px 24px rgba(0,0,0,.28)}
+html[data-theme="dark"] body,html[data-theme="dark"] main,html[data-theme="dark"] .workspace{background:#121b22;color:#ecf2f5}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .metrics article,html[data-theme="dark"] .data-row,html[data-theme="dark"] .role-tabs button[aria-selected=true],html[data-theme="dark"] .search,html[data-theme="dark"] .round,html[data-theme="dark"] .panel-title button,html[data-theme="dark"] .ui-toggle{background:#1d2a34;color:#ecf2f5;border-color:#3a4b58}
+html[data-theme="dark"] .role-tabs{background:#14202a}
+html[data-theme="dark"] .data-row:hover{background:#263640}
+html[data-theme="dark"] .insight{background:linear-gradient(135deg,#35271f,#1d2a34);border-color:#63432f}
+html[data-theme="dark"] .task,html[data-theme="dark"] .data-row,html[data-theme="dark"] .table-head{border-color:#33444f}
+html[data-theme="dark"] img{filter:brightness(.88)}
+@media(max-width:720px){.ui-preferences{position:fixed;right:10px;bottom:74px}.ui-toggle{height:38px;background:#fff;color:#1b2b38}}
+
+/* Landing navigation: coordinated surfaces and readable labels in both themes. */
+.site-header {
+  gap: 20px;
+  flex-wrap: nowrap;
+  min-height: 96px;
+  padding: 18px clamp(22px, 2.4vw, 40px);
+}
+.site-header .brand { flex-shrink: 0; font-size: clamp(31px, 2.6vw, 40px); }
+.site-header .desktop-nav { gap: clamp(14px, 1.4vw, 24px); flex-wrap: nowrap; font-size: 15px; }
+.site-header .header-cta { min-height: 48px; padding-inline: 18px; gap: 14px; font-size: 15px; }
+.site-header .mobile-menu nav { max-width: calc(100vw - 44px); }
+.site-header .desktop-nav a,
+.site-header .header-cta,
+.site-header .mobile-menu summary { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
+.site-header .ui-preferences { flex-shrink: 0; }
+.site-header .desktop-nav a:focus-visible { border-bottom-color: var(--gold); }
+html[data-theme="dark"] .site-header {
+  background: #1d2a34;
+  border-color: #3a4b58;
+  box-shadow: 0 1px 0 rgba(255,255,255,.06);
+}
+html[data-theme="dark"] .site-header .brand,
+html[data-theme="dark"] .site-header .desktop-nav a { color: #ecf2f5; }
+html[data-theme="dark"] .site-header .desktop-nav a:hover,
+html[data-theme="dark"] .site-header .desktop-nav a:focus-visible { color: #f2c96f; }
+html[data-theme="dark"] .site-header .mobile-menu summary,
+html[data-theme="dark"] .site-header .mobile-menu nav {
+  background: #1d2a34;
+  color: #ecf2f5;
+  border-color: #3a4b58;
+}
+html[data-theme="dark"] .site-header .mobile-menu nav a:hover,
+html[data-theme="dark"] .site-header .mobile-menu nav a:focus-visible {
+  background: #30434f;
+  color: #f2c96f;
+}
+html[data-theme="dark"] .hero h1 { color: #ecf2f5; }
+html[data-theme="dark"] .hero h1 span,
+html[data-theme="dark"] .hero .eyebrow,
+html[data-theme="dark"] .hero .text-action { color: #9ecfe0; }
+/* Switch to the compact menu before translated labels crowd the header. */
+@media (max-width:1300px) {
+  html[lang="es"] .site-header .desktop-nav { display: none; }
+  html[lang="es"] .site-header .mobile-menu { display: block; }
+  html[lang="es"] .site-header .header-cta { margin-left: auto; }
+}
+@media (max-width:760px) {
+  .site-header { min-height: 82px; gap: 12px; }
+}
+@media (min-width:721px) and (max-width:900px) {
+  .site-header .header-cta { display: none; }
+}
+</style>
+</head>
+
+<body>
+  <main>
+    <header class="site-header">
+      <a
+        class="brand"
+        href="#top"
+        aria-label="Gabo Services home"
+      >
+        Gabo Services
+      </a>
+
+      <nav
+        class="desktop-nav"
+        aria-label="Primary navigation"
+      >
+        <a href="#platform">Platform</a>
+        <a href="#audiences">Who it serves</a>
+        <a href="#workspaces">Workspaces</a>
+        <a href="#plans">Plans</a>
+        <a href="#about">About</a>
+        <a href="auth.html">Sign in</a>
+      </nav>
+
+      <a
+        class="button button-green header-cta"
+        href="#plans"
+      >
+        View dashboards <span aria-hidden="true">→</span>
+      </a>
+
+      <details class="mobile-menu">
+        <summary aria-label="Open navigation">Menu</summary>
+
+        <nav aria-label="Mobile navigation">
+          <a href="#platform">Platform</a>
+          <a href="#audiences">Who it serves</a>
+          <a href="#workspaces">Workspaces</a>
+          <a href="#plans">Plans</a>
+          <a href="#about">About</a>
+          <a href="auth.html">Sign in</a>
+          <a href="auth.html?mode=signup">Create account</a>
+          <a href="#plans">View dashboards</a>
+        </nav>
+      </details>
+    </header>
+
+    <section class="hero" id="top">
+      <div class="hero-copy">
+        <p class="eyebrow">
+          Recruitment · Onboarding · Workforce support
+        </p>
+
+        <h1>
+          Human opportunity,
+          <span>clearly connected.</span>
+        </h1>
+
+        <p class="hero-text">
+          Gabo Services is a resource-driven HR platform connecting
+          professionals, growing businesses, and talent.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-gold" href="#platform">
+            Explore the platform
+            <span aria-hidden="true">→</span>
+          </a>
+
+          <a class="text-action" href="#workspaces">
+            View workspace dashboards
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="arch-frame">
+          <img
+            src="exec-professionals-meeting.png"
+            alt="HR professionals collaborating in a welcoming workspace"
+          >
+        </div>
+
+        <div class="hero-note">
+          <span>People first</span>
+          <strong>Better together.</strong>
+        </div>
+      </div>
+    </section>
+
+    <section
+      class="principles"
+      aria-label="Platform principles"
+    >
+      <article>
+        <span class="principle-icon">◇</span>
+
+        <div>
+          <strong>Tenant-aware</strong>
+          <p>Clear organizational boundaries.</p>
+        </div>
+      </article>
+
+      <article>
+        <span class="principle-icon">◎</span>
+
+        <div>
+          <strong>Role-focused</strong>
+          <p>Relevant work for each participant.</p>
+        </div>
+      </article>
+
+      <article>
+        <span class="principle-icon">✦</span>
+
+        <div>
+          <strong>Human accountable</strong>
+          <p>Technology supports professional judgment.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="section platform" id="platform">
+      <div class="section-intro">
+        <p class="kicker">One coordinated platform</p>
+
+        <h2>
+          A clearer path from recruitment to readiness.
+        </h2>
+      </div>
+
+      <div class="stage-grid">
+        <article>
+          <span>01</span>
+          <h3>Recruit</h3>
+
+          <p>
+            Organize roles, talent, interviews, and decisions
+            in one clear workflow.
+          </p>
+        </article>
+
+        <article>
+          <span>02</span>
+          <h3>Onboard</h3>
+
+          <p>
+            Guide people and teams through defined next steps
+            and responsibilities.
+          </p>
+        </article>
+
+        <article>
+          <span>03</span>
+          <h3>Support</h3>
+
+          <p>
+            Keep workforce activity visible, focused,
+            and accountable.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="audience-section" id="audiences">
+      <div class="section-intro compact">
+        <p class="kicker">
+          Designed for people and growing teams
+        </p>
+
+        <h2>Three focused experiences.</h2>
+      </div>
+
+      <div class="audience-grid">
+        <article class="green">
+          <span>For professionals</span>
+          <h3>Independent HR</h3>
+
+          <p>
+            Practical tools for recruiters, HR professionals,
+            and consultants.
+          </p>
+
+          <a
+            href="auth.html?dashboard=independentHR"
+            aria-label="Sign in to the Independent HR dashboard"
+          >
+            See the workspace
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="blue">
+          <span>For organizations</span>
+          <h3>Growing SMBs</h3>
+
+          <p>
+            A simpler way to coordinate hiring, onboarding,
+            and authorized staff.
+          </p>
+
+          <a
+            href="auth.html?dashboard=smb"
+            aria-label="Sign in to the SMB Growth dashboard"
+          >
+            See the workspace
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+
+        <article class="gold">
+          <span>For individuals</span>
+          <h3>Talent</h3>
+
+          <p>
+            A respectful journey with clear opportunities,
+            progress, and next steps.
+          </p>
+
+          <a
+            href="auth.html?dashboard=consumer"
+            aria-label="Sign in to the Talent dashboard"
+          >
+            See the workspace
+            <span aria-hidden="true">→</span>
+          </a>
+        </article>
+      </div>
+    </section>
+
+    <section class="section workspaces" id="workspaces">
+      <div class="section-intro split">
+        <div>
+          <p class="kicker">Role-based workspaces</p>
+
+          <h2>
+            The right view for the work at hand.
+          </h2>
+        </div>
+
+        <p>
+          Each workspace presents relevant information while
+          respecting role and tenant boundaries.
+        </p>
+      </div>
+
+      <div class="workspace-grid">
+        <article>
+          <span class="workspace-check" aria-hidden="true">✓</span>
+
+          <div>
+            <h3>SMB</h3>
+            <p>Roles, candidates, onboarding, and team access.</p>
+          </div>
+        </article>
+
+        <article>
+          <span class="workspace-check" aria-hidden="true">✓</span>
+
+          <div>
+            <h3>Staff</h3>
+            <p>Assigned work within approved responsibilities.</p>
+          </div>
+        </article>
+
+        <article>
+          <span class="workspace-check" aria-hidden="true">✓</span>
+
+          <div>
+            <h3>Applicant / Talent</h3>
+            <p>Profile, opportunities, progress, and onboarding.</p>
+          </div>
+        </article>
+      </div>
+
+      <div class="dashboard-callout">
+        <div>
+          <p class="kicker light">Interactive sample</p>
+          <h2>Explore every dashboard.</h2>
+
+          <p>
+            Explore the five workspace previews with sample data.
+          </p>
+        </div>
+
+        <a class="button button-gold" href="#plans">
+          Open dashboards
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="plans section" id="plans">
+      <div class="section-intro">
+        <p class="kicker">Premium plans</p>
+        <h2>Start simply. Grow with purpose.</h2>
+      </div>
+
+      <div class="plan-grid">
+        <a class="plan-card" href="auth.html?dashboard=freelance" aria-label="Sign in to the Freelancers dashboard">
+          <span>01</span>
+          <h3>Freelancers</h3>
+
+          <p>
+            Organize independent recruiting activity with clarity.
+          </p>
+          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
+        </a>
+
+        <a class="plan-card" href="auth.html?dashboard=independentHR" aria-label="Sign in to the Independent HR dashboard">
+          <span>02</span>
+          <h3>Independent HR</h3>
+
+          <p>
+            Build credible talent pipelines and move every
+            opportunity forward.
+          </p>
+          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
+        </a>
+
+        <a class="plan-card featured" href="auth.html?dashboard=hrpro" aria-label="Sign in to the HR Professional dashboard">
+          <span>03</span>
+          <h3>HR Professional</h3>
+
+          <p>
+            Bring recruiting, interviews, onboarding, and candidate
+            communication into one workspace.
+          </p>
+          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
+        </a>
+
+        <a class="plan-card" href="auth.html?dashboard=smb" aria-label="Sign in to the Growing SMBs dashboard">
+          <span>04</span>
+          <h3>Growing SMBs</h3>
+
+          <p>
+            Access practical HR resources and outstanding talent
+            without enterprise complexity.
+          </p>
+          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
+        </a>
+
+        <a class="plan-card" href="auth.html?dashboard=consumer" aria-label="Sign in to the Talent dashboard">
+          <span>05</span>
+          <h3>Talent</h3>
+
+          <p>
+            Create a strong profile, discover opportunities,
+            and follow every step of your journey.
+          </p>
+          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
+        </a>
+      </div>
+
+      <p class="roadmap">
+        Future roadmap: Recruitment Agency, HR Business,
+        and Enterprise.
+      </p>
+    </section>
+
+    <section class="gabo-io" id="about">
+      <div class="io-mark">g</div>
+
+      <div>
+        <p class="kicker light">Gabo IO</p>
+        <h2>Helpful guidance. Human decisions.</h2>
+
+        <p>
+          Gabo IO is designed to help users navigate the platform
+          and find the right next step. Authorized people remain
+          accountable for employment decisions.
+        </p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <p class="kicker light">Gabo Services</p>
+
+      <h2>
+        Professional for leadership. Friendly for people.
+      </h2>
+
+      <a class="button button-gold" href="#top">
+        Review from the beginning
+        <span aria-hidden="true">→</span>
+      </a>
+    </section>
+
+    <footer>
+      <a class="brand" href="#top">Gabo Services</a>
+
+      <p>
+        HR recruitment, onboarding, and workforce coordination.
+      </p>
+
+      <p>
+        Interactive preview · Sample data only.
+      </p>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+
+<script src="ui-preferences.js" defer></script>
+  <script src="screens/adaptive.js?v=1" defer></script>
+</body>
+</html>

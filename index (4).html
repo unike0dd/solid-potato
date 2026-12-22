@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Gabo Services | Profile</title>
+  <link rel="stylesheet" href="styles.css?v=6">
+  <link rel="stylesheet" href="../help-tooltips.css?v=1">
+  <script src="resume-preview.js?v=1" defer></script>
+  <script src="script.js?v=5" defer></script>
+<link rel="stylesheet" href="../responsive.css?v=3">
+<link rel="stylesheet" href="../screens/adaptive.css?v=1">
+  <link rel="stylesheet" href="../workspace-nav.css?v=3">
+  <link rel="stylesheet" href="../ui-preferences.css?v=4">
+<link rel="icon" href="../../../coldwhiteagle.jpg" type="image/jpeg">
+<link rel="stylesheet" href="../../../preview-chrome.css">
+<script src="../../../preview-chrome.js" defer></script>
+</head>
+<body class="theme-consumer">
+  <main class="profile-page">
+    <header class="profile-header">
+      <a class="brand-dark" href="../index.html">Gabo Services</a>
+      <a class="back-link" href="../index.html">← Workspace</a>
+    </header>
+
+    <section class="profile-hero">
+      <div class="profile-identity">
+        <div class="photo-uploader">
+          <div class="photo-frame">
+            <img id="profile-photo" alt="Your profile picture" hidden>
+            <span id="photo-placeholder" aria-hidden="true">＋</span>
+            <button class="identity-edit" id="identity-edit" type="button" aria-label="Edit profile picture and name">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 16-.8 4.8L8 20l10.6-10.6a2.1 2.1 0 0 0 0-3L17.6 5a2.1 2.1 0 0 0-3 0L4 16Zm9.2-9.6 4.4 4.4M4 16l4 4"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="profile-name-block">
+          <p>Your professional profile</p>
+          <h1 id="profile-name">Your name</h1>
+        </div>
+      </div>
+      <div class="profile-hero-side">
+        <div class="last-updated" aria-live="polite"><span>Last updated</span><time id="last-updated" datetime="">Not saved yet</time></div>
+        <nav class="profile-quick-actions" aria-label="Quick actions">
+          <span>Quick actions</span>
+          <div>
+            <a href="../documents/">Upload résumé</a>
+            <a href="../documents/">Documents</a>
+            <a href="../task/#jobs">Jobs</a>
+          </div>
+        </nav>
+        <p class="profile-summary">Showcase your verified capabilities while keeping personal information private until contracted onboarding begins. Build your professional profile, discover opportunities, track applications, prepare for interviews, and manage your career growth, all in one place.</p>
+      </div>
+    </section>
+
+    <section class="profile-metrics" aria-label="Profile and career activity">
+      <article>
+        <i>01</i><p>Profile complete</p><strong>85%</strong><small>Keep improving</small>
+      </article>
+      <article>
+        <i>02</i><p>Active applications</p><strong>6</strong><small>2 updated today</small>
+      </article>
+      <article>
+        <i>03</i><p>Interviews</p><strong>2</strong><small>Next: Tuesday</small>
+      </article>
+      <article>
+        <i>04</i><p>Saved opportunities</p><strong>11</strong><small>3 new matches</small>
+      </article>
+    </section>
+
+    <section class="profile-grid" id="profile-sections" aria-label="Professional profile sections">
+      <button class="panel profile-card" type="button" data-section="summary">
+        <span class="eyebrow">Professional value</span><strong>Summary</strong>
+        <span>Describe the problems you solve, the value you create, and the environments where you perform best.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+      <button class="panel profile-card" type="button" data-section="skills">
+        <span class="eyebrow">Evidence</span><strong>Skills &amp; knowledge</strong>
+        <span>Add skills, tools, languages, certifications, and knowledge areas with proficiency and verification.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+      <button class="panel profile-card" type="button" data-section="experience">
+        <span class="eyebrow">Career history</span><strong>Experience</strong>
+        <span>Record responsibilities, measurable outcomes, industries, and transferable experience without exposing protected personal details.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+      <button class="panel profile-card" type="button" data-section="education">
+        <span class="eyebrow">Education</span><strong>Studies</strong>
+        <span>High school, associate, undergraduate, graduate, doctorate, professional training, and continuing education.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+      <button class="panel profile-card" type="button" data-section="projects">
+        <span class="eyebrow">Proof of work</span><strong>Projects</strong>
+        <span>Show relevant projects, your role, methods, outputs, and measurable results.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+      <button class="panel profile-card" type="button" data-section="interests">
+        <span class="eyebrow">Additional context</span><strong>Interests &amp; hobbies</strong>
+        <span>Optional interests that demonstrate relevant discipline, curiosity, collaboration, or applied ability.</span>
+        <small class="entry-count">No entries yet</small>
+      </button>
+    </section>
+  </main>
+
+  <dialog class="identity-dialog" id="identity-dialog" aria-labelledby="identity-editor-title">
+    <form id="identity-form">
+      <header class="dialog-header">
+        <div><p class="eyebrow">Profile identity</p><h2 id="identity-editor-title">Edit picture and name</h2></div>
+        <button class="dialog-close" type="button" data-identity-action="cancel" aria-label="Close identity editor">×</button>
+      </header>
+      <div class="identity-editor-body">
+        <div class="identity-photo-editor">
+          <div class="identity-preview-frame">
+            <img id="identity-photo-preview" alt="Selected profile picture preview" hidden>
+            <span id="identity-preview-placeholder" aria-hidden="true">＋</span>
+          </div>
+          <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="identity-photo-actions">
+            <button class="secondary-action" type="button" id="photo-select">Choose picture</button>
+            <button class="danger-action" type="button" id="photo-remove" hidden>Remove picture</button>
+          </div>
+          <small>JPEG, PNG or WebP · 5 MB maximum</small>
+        </div>
+        <label class="identity-name-field">Name
+          <input id="identity-name-input" name="profileName" type="text" maxlength="80" autocomplete="name" placeholder="Enter your name" required>
+          <small>This name appears beside your profile picture.</small>
+        </label>
+      </div>
+      <footer class="dialog-footer">
+        <button class="text-action" type="button" data-identity-action="cancel">Cancel</button>
+        <button class="primary-action" type="submit">Save changes</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <dialog class="profile-dialog" id="profile-dialog" aria-labelledby="editor-title">
+    <form method="dialog" id="profile-form">
+      <header class="dialog-header">
+        <div><p class="eyebrow" id="editor-eyebrow"></p><h2 id="editor-title"></h2></div>
+        <button class="dialog-close" type="button" data-action="cancel" aria-label="Close editor">×</button>
+      </header>
+      <p class="editor-guidance" id="editor-guidance"></p>
+      <div class="entry-list" id="entry-list"></div>
+      <div class="entry-actions">
+        <button type="button" class="secondary-action" data-action="add">+ Add</button>
+        <button type="button" class="danger-action" data-action="remove">− Remove</button>
+      </div>
+      <footer class="dialog-footer">
+        <button type="button" class="text-action" data-action="cancel">Cancel</button>
+        <button type="button" class="secondary-action" data-action="draft">Draft</button>
+        <button type="submit" class="primary-action">Save</button>
+      </footer>
+    </form>
+  </dialog>
+  <div class="profile-toast" id="profile-toast" role="status" aria-live="polite" hidden></div>
+<script src="../screens/adaptive.js?v=1" defer></script>
+<script src="../help-tooltips.js?v=1" defer></script>
+  <script src="../workspace-nav.js?v=3" defer></script>
+  <script src="../ui-preferences.js?v=4" defer></script>
+</body>
+</html>
