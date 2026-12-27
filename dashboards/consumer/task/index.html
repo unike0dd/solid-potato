@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Tasks | Gabo Services</title>
+  <link rel="stylesheet" href="styles.css?v=11">
+  <link rel="stylesheet" href="task-links.css?v=1">
+  <link rel="stylesheet" href="../responsive.css?v=5">
+  <link rel="stylesheet" href="../screens/adaptive.css?v=1">
+  <link rel="stylesheet" href="../help-tooltips.css?v=1">
+  <link rel="stylesheet" href="../workspace-nav.css?v=3">
+  <link rel="stylesheet" href="../ui-preferences.css?v=4">
+<link rel="icon" href="../../../coldwhiteagle.jpg" type="image/jpeg">
+<link rel="stylesheet" href="../../../preview-chrome.css">
+<script src="../../../preview-chrome.js" defer></script>
+</head>
+<body>
+  <main class="task-page">
+    <header class="task-header"><a class="brand" href="../">Gabo Services</a><a class="back-link" href="../">Back to workspace</a></header>
+    <section class="task-hero">
+      <p class="eyebrow">Task</p>
+      <div class="task-hero-copy">
+        <h1>Your career tasks</h1>
+        <p>Explore opportunities, save roles, track applications, and prepare for scheduled interviews in one place.</p>
+      </div>
+    </section>
+    <nav class="section-nav" aria-label="Task sections">
+      <a class="section-toggle" href="#next-steps" data-section-target="next-steps" aria-controls="next-steps" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M3.5 6l1 1 2-2M3.5 12l1 1 2-2M3.5 18l1 1 2-2"/></svg><span>Tasks</span></a>
+      <a class="section-toggle" href="#jobs" data-section-target="jobs" aria-controls="jobs" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 8h16v11H4zM9 8V5h6v3M4 12h16M10 12v2h4v-2"/></svg><span>Jobs</span></a>
+      <a class="section-toggle" href="#interviews" data-section-target="interviews" aria-controls="interviews" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v3M19 4v3M4 8h16v12H4zM8 12h3M13 12h3M8 16h3"/></svg><span>Interviews</span></a>
+    </nav>
+
+    <div class="task-grid">
+      <section class="task-card task-card-wide" id="next-steps" data-task-panel hidden>
+        <div class="card-heading"><div><p class="eyebrow">Task center</p><h2>Tasks</h2></div><div class="task-summary"><button id="archived-task-toggle" type="button" hidden></button><span id="next-step-count">0 completed</span><button class="create-task-button" type="button" data-create-task>Create a Task</button></div></div>
+        <div class="next-step-list" id="next-step-list"></div>
+      </section>
+      <section class="task-card task-card-wide" id="jobs" data-task-panel hidden>
+        <div class="card-heading"><div><p class="eyebrow">Market availability</p><h2>Jobs</h2></div><span id="job-count">3 available</span></div>
+        <div class="job-list" id="job-list"></div>
+        <div class="jobs-collection">
+          <section class="jobs-subsection" id="saved" aria-labelledby="saved-heading">
+            <div class="subsection-heading"><p class="eyebrow">Your shortlist</p><h3 id="saved-heading">Saved Jobs</h3></div>
+            <div class="saved-list" id="saved-list"></div>
+          </section>
+          <section class="jobs-subsection" id="tracker" aria-labelledby="tracker-heading">
+            <div class="subsection-heading"><p class="eyebrow">Application stages</p><h3 id="tracker-heading">Jobs Tracker</h3></div>
+            <ol class="tracker-list" id="tracker-list"></ol>
+          </section>
+        </div>
+      </section>
+      <section class="task-card task-card-wide" id="interviews" data-task-panel hidden>
+        <div class="card-heading"><div><p class="eyebrow">Calendar</p><h2>Interviews</h2></div><a href="../#top">Dashboard tasks</a></div>
+        <div class="interview-list" id="interview-list"></div>
+      </section>
+    </div>
+    <div class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+
+  <dialog class="job-dialog" id="job-dialog" aria-labelledby="job-dialog-title">
+    <article>
+      <header class="dialog-header"><div><p class="eyebrow" id="job-company"></p><h2 id="job-dialog-title"></h2><p id="job-meta"></p></div><button class="dialog-close" type="button" aria-label="Close job description">×</button></header>
+      <div class="dialog-body">
+        <section><h3>Job description</h3><p id="job-description"></p></section>
+        <section><h3>Responsibilities</h3><ul id="job-responsibilities"></ul></section>
+        <section><h3>Requirements</h3><ul id="job-requirements"></ul></section>
+
+        <section class="application-panel">
+          <div><h3>Apply for this job</h3><p>Use the professional document generated from your Profile or attach a résumé PDF.</p></div>
+          <div class="apply-actions">
+            <button class="primary-action" type="button" data-dialog-action="apply-profile">Apply with Profile PDF</button>
+            <label class="upload-action">Upload résumé PDF<input id="resume-input" type="file" accept="application/pdf" hidden></label>
+          </div>
+          <a class="document-link" href="../documents/">Preview your Profile PDF</a>
+          <small id="resume-status"></small>
+        </section>
+
+        <div class="dialog-actions">
+          <button type="button" data-dialog-action="save">Save Job</button>
+          <button type="button" data-dialog-action="track">Track</button>
+          <button type="button" data-dialog-action="interview">Set Up Interview</button>
+        </div>
+        <section class="interview-form" id="interview-form" hidden>
+          <h3>Interview date and time</h3>
+          <div><label>Date<input id="interview-date" type="date"></label><label>Time<input id="interview-time" type="time"></label></div>
+          <button class="primary-action" type="button" data-dialog-action="save-interview">Save Interview</button>
+        </section>
+      </div>
+    </article>
+  </dialog>
+  <dialog class="create-task-dialog" id="create-task-dialog" aria-labelledby="create-task-title">
+    <form id="create-task-form" method="dialog">
+      <header><div><p class="eyebrow">Task center</p><h2 id="create-task-title">Create a Task</h2></div><button class="dialog-close" type="button" data-close-create-task aria-label="Close task form">×</button></header>
+      <div class="create-task-fields">
+        <label>Task name<input name="title" type="text" maxlength="120" placeholder="Example: Prepare for interview" required></label>
+        <div><label>Date<input name="date" type="date" required></label><label>Time<input name="time" type="time" required></label></div>
+        <div class="create-task-actions"><button type="button" data-close-create-task>Cancel</button><button class="primary-action" type="submit">Save Task</button></div>
+      </div>
+    </form>
+  </dialog>
+  <script src="script.js?v=9" defer></script>
+  <script src="../screens/adaptive.js?v=1" defer></script>
+  <script src="../help-tooltips.js?v=1" defer></script>
+  <script src="../workspace-nav.js?v=3" defer></script>
+  <script src="../ui-preferences.js?v=4" defer></script>
+</body>
+</html>
