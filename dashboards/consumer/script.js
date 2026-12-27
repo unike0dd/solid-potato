@@ -12,8 +12,8 @@ const jobs={
 };
 const defaultTasks=[
   {id:"interview-operations",title:"Prepare for Operations Coordinator interview",date:"Tuesday",time:"10:00 AM",href:"#interviews"},
-  {id:"profile-summary",title:"Update professional summary",date:"Today",time:"4:30 PM",href:"../profile/#profile-sections"},
-  {id:"resume-upload",title:"Upload latest résumé",date:"Tomorrow",time:"9:00 AM",href:"../documents/"},
+  {id:"profile-summary",title:"Update professional summary",date:"Today",time:"4:30 PM",href:"profile/#profile-sections"},
+  {id:"resume-upload",title:"Upload latest résumé",date:"Tomorrow",time:"9:00 AM",href:"documents/"},
   {id:"review-matches",title:"Review three new matches",date:"Friday",time:"2:00 PM",href:"#jobs"}
 ];
 function readCustomTasks(){try{const tasks=JSON.parse(localStorage.getItem(CUSTOM_TASKS_KEY)||"[]");return Array.isArray(tasks)?tasks:[]}catch{return []}}
