@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Gabriel Services role-based HR dashboard suite for freelancers, recruiters, HR professionals, growing businesses and talent.">
+<title>Gabriel Services — Independent Recruiter Workspace</title>
+<style>
+:root{--ink:#1b2b38;--muted:#768391;--line:#e6e9ec;--canvas:#f8f6f2;--nav:#263b4f;--nav2:#1b2c3b;--orange:#ed7338;--orange-soft:#fff1e7;--green:#3f8d67;--white:#fff;--shadow:0 8px 24px rgba(31,48,64,.055)}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--canvas);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}button,input{font:inherit}.app{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.sidebar{height:100vh;position:sticky;top:0;padding:26px 17px 18px;background:linear-gradient(180deg,var(--nav),var(--nav2));color:#dbe3e9;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:11px;padding:0 8px 25px;font-size:15px;font-weight:780}.brand-mark{width:39px;height:39px;display:grid;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(145deg,#ff9a51,#df5b27);font:24px Georgia,serif;box-shadow:0 8px 18px rgba(234,105,48,.25)}.brand small{display:block;color:#8ea0af;font-size:10px;font-weight:500;margin-top:2px}.side-context{margin:0 8px 12px;padding:13px 14px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);border-radius:11px}.side-context small{display:block;font-size:8px;letter-spacing:.15em;color:#8fa2b1}.side-context strong{font-size:12px}.side-nav{display:grid;gap:4px}.side-nav button,.side-bottom button{border:0;background:transparent;color:#b8c4cd;text-align:left;padding:10px 12px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:11px;font-size:12.5px;transition:.18s}.side-nav button i,.side-bottom button i{width:18px;text-align:center;font-style:normal;color:#8ea1b0}.side-nav button:hover,.side-nav button.active,.side-bottom button:hover{background:#324b61;color:#fff}.side-nav button.active i{color:#ff9a62}.side-bottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.11);padding-top:10px}
+.workspace{min-width:0}.topbar{height:76px;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:flex-end;gap:16px;padding:10px 28px}.top-actions{display:flex;align-items:center;gap:8px}.search{height:34px;width:160px;display:flex;align-items:center;gap:6px;padding:0 10px;border:1px solid var(--line);border-radius:9px;color:#8d99a3;background:#fff}.search input{width:100%;border:0;outline:0;font-size:11px;background:transparent}.round{position:relative;width:34px;height:34px;border:1px solid var(--line);border-radius:9px;background:#fff;color:#64717d;cursor:pointer}.round em{position:absolute;width:6px;height:6px;background:var(--orange);border-radius:50%;right:7px;top:6px}
+.content{max-width:1420px;margin:auto;padding:24px 34px 38px}.breadcrumb{color:#9aa4ac;font-size:10px;margin-bottom:18px}.breadcrumb span{padding:0 6px}.welcome{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}.eyebrow{font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#dc672f;font-weight:850}.welcome h1{font:500 31px Georgia,serif;margin:6px 0 5px}.welcome p,.panel-title p{margin:0;color:var(--muted);font-size:12px}.primary{border:0;border-radius:10px;background:var(--orange);color:#fff;padding:11px 16px;font-size:11px;font-weight:800;box-shadow:0 8px 18px rgba(222,101,44,.22);cursor:pointer}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.metrics article,.panel{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow)}.metrics article{padding:16px;display:flex;gap:12px;min-width:0}.metrics i{width:35px;height:35px;border-radius:9px;background:var(--orange-soft);color:#df6830;display:grid;place-items:center;font-style:normal}.metrics div{min-width:0;display:flex;flex-direction:column}.metrics span{font-size:10px;color:var(--muted)}.metrics strong{font:500 23px Georgia,serif;margin:2px 0}.metrics small{font-size:9px;color:var(--green)}
+.dashboard-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(280px,.75fr);gap:15px}.panel{padding:18px}.panel-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:15px}.panel-title h2{font-size:14px;margin:0 0 3px}.panel-title button{border:1px solid var(--line);border-radius:8px;background:#fff;color:#667581;font-size:10px;padding:7px 9px;cursor:pointer}.table-head{display:grid;grid-template-columns:1fr 90px 95px;color:#9aa4ad;font-size:9px;padding:8px 10px;border-bottom:1px solid #edf0f2}.data-row{width:100%;display:grid;grid-template-columns:minmax(0,1fr) 90px 95px 14px;align-items:center;gap:8px;padding:14px 10px;border:0;border-bottom:1px solid #edf0f2;background:#fff;text-align:left;cursor:pointer;color:var(--ink)}.data-row:hover{background:#fbfaf8}.row-main{display:flex;flex-direction:column;min-width:0}.row-main b{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row-main small{font-size:9px;color:#89959f;margin-top:3px}.data-row>strong{font:500 13px Georgia,serif}.data-row>em{font-style:normal;color:#a4adb5}.status{justify-self:start;font-size:8px;font-weight:800;color:#477d64;background:#edf7f1;padding:5px 7px;border-radius:20px}.empty{padding:42px;text-align:center;color:var(--muted);font-size:12px}.right-stack{display:grid;gap:15px}.task{display:flex;align-items:center;gap:9px;padding:11px 0;border-top:1px solid #edf0f2;cursor:pointer}.task input{accent-color:var(--orange)}.task span{display:flex;flex-direction:column}.task b{font-size:10px}.task small{font-size:9px;color:#98a2aa;margin-top:2px}.insight{padding:20px;border:1px solid #f0d6c3;border-radius:13px;background:linear-gradient(135deg,#fff7ef,#fff);box-shadow:var(--shadow)}.insight>span{font-size:8px;letter-spacing:.12em;color:#d6602c;font-weight:900}.insight h2{font:19px Georgia,serif;margin:9px 0 6px}.insight p{font-size:10px;line-height:1.6;color:#697681}.insight button{border:0;background:transparent;color:#d45d28;padding:7px 0 0;font-size:10px;font-weight:800;cursor:pointer}.toast{position:fixed;right:22px;bottom:22px;z-index:30;padding:12px 16px;border-radius:10px;background:#233548;color:#fff;font-size:11px;opacity:0;transform:translateY(8px);pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:none}
+@media(max-width:1050px){.app{grid-template-columns:78px minmax(0,1fr)}.sidebar{padding:22px 11px}.brand>span:last-child,.side-context,.side-nav button span,.side-bottom button span,.brand,.side-nav button,.side-bottom button{justify-content:center}.topbar{padding:10px 17px}.content{padding:22px}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.dashboard-grid{grid-template-columns:1fr}.right-stack{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.app{display:block}.sidebar{position:fixed;top:auto;bottom:0;left:0;right:0;width:100%;height:66px;z-index:20;padding:7px 10px;display:block}.brand,.side-context,.side-bottom{display:none}.side-nav{display:flex;overflow-x:auto}.side-nav button{min-width:64px;display:flex;flex-direction:column;gap:2px;padding:5px 7px;font-size:8px}.side-nav button span{display:block;white-space:nowrap}.topbar{height:auto;min-height:64px;padding:9px 12px;align-items:flex-start}.top-actions .search,.top-actions .round{display:none}.content{padding:18px 14px 90px}.welcome{align-items:flex-start}.welcome h1{font-size:25px}.primary{font-size:0;padding:11px}.primary::first-letter{font-size:16px}.metrics{grid-template-columns:1fr 1fr}.dashboard-grid,.right-stack{grid-template-columns:1fr}.table-head{display:none}.data-row{grid-template-columns:minmax(0,1fr) 70px 14px}.data-row>strong{display:none}}
+.notification-button{display:grid;place-items:center}.notification-button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.notification-button em{box-shadow:0 0 0 2px var(--white)}\n@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* Language and theme controls */
+.ui-preferences{display:flex;align-items:center;gap:7px;z-index:50}
+.ui-toggle{min-width:44px;height:34px;padding:0 10px;border:1px solid var(--line,#d8dee3);border-radius:9px;background:var(--white,#fff);color:var(--ink,#1b2b38);font:700 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(20,35,48,.08);transition:background .2s,color .2s,border-color .2s}
+.ui-toggle:hover,.ui-toggle:focus-visible{border-color:var(--orange,#ed7338);outline:2px solid transparent;box-shadow:0 0 0 3px rgba(237,115,56,.18)}
+html[data-theme="dark"]{color-scheme:dark;--ink:#ecf2f5;--muted:#aebbc4;--line:#3a4b58;--canvas:#121b22;--white:#1d2a34;--nav:#17232d;--nav2:#101920;--orange-soft:#3a291f;--shadow:0 8px 24px rgba(0,0,0,.28)}
+html[data-theme="dark"] body,html[data-theme="dark"] main,html[data-theme="dark"] .workspace{background:#121b22;color:#ecf2f5}
+html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .metrics article,html[data-theme="dark"] .data-row,html[data-theme="dark"] .search,html[data-theme="dark"] .round,html[data-theme="dark"] .panel-title button,html[data-theme="dark"] .ui-toggle{background:#1d2a34;color:#ecf2f5;border-color:#3a4b58}
+
+html[data-theme="dark"] .data-row:hover{background:#263640}
+html[data-theme="dark"] .insight{background:linear-gradient(135deg,#35271f,#1d2a34);border-color:#63432f}
+html[data-theme="dark"] .task,html[data-theme="dark"] .data-row,html[data-theme="dark"] .table-head{border-color:#33444f}
+html[data-theme="dark"] img{filter:brightness(.88)}
+@media(max-width:720px){.ui-preferences{position:fixed;right:10px;bottom:74px}.ui-toggle{height:38px;background:#fff;color:#1b2b38}}
+
+
+/* Accessible zoom and responsive reflow standard — 45% through 200% */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%;height:auto}
+button,a,input,select,textarea{max-width:100%}
+.workspace,.content,.panel,.dashboard-grid,.right-stack,.metrics,.welcome,.topbar,.top-actions,.data-row,.row-main{min-width:0}
+@media(max-width:900px){
+  .welcome{align-items:flex-start;flex-direction:column}
+  .welcome .primary{align-self:stretch;min-height:44px;white-space:normal}
+  .topbar{height:auto;min-height:64px;flex-wrap:wrap}
+  .top-actions{margin-left:auto;flex-wrap:wrap}
+}
+@media(max-width:720px){
+  .topbar{align-items:stretch}
+  .content{padding-inline:clamp(12px,4vw,22px)}
+  .primary{font-size:11px;padding:11px 16px}
+  .primary::first-letter{font-size:inherit}
+  .metrics{grid-template-columns:1fr}
+  .metrics article{overflow-wrap:anywhere}
+  .panel{padding:clamp(13px,4vw,18px)}
+  .panel-title{flex-wrap:wrap}
+  .data-row{grid-template-columns:minmax(0,1fr);gap:7px}
+  .data-row>strong,.data-row>em,.data-row>.status{display:block;justify-self:start}
+  .row-main b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .ui-preferences{position:static;margin-left:auto}
+  .toast{left:12px;right:12px;bottom:78px;max-width:calc(100% - 24px)}
+}
+@media(max-width:380px){
+  .topbar{padding-inline:10px}
+  .side-nav button{min-width:58px}
+}
+
+/* High-quality dark-mode contrast — accessible, calm, and consistent */
+html[data-theme="dark"]{
+  --ink:#f2f7f4;
+  --muted:#bdcbc4;
+  --line:#52645b;
+  --canvas:#0f1814;
+  --white:#1a2822;
+  --nav:#14231d;
+  --nav2:#0b1511;
+  --orange:#b84f24;
+  --orange-soft:#38251d;
+  --green:#7fc39e;
+  --shadow:0 10px 28px rgba(0,0,0,.34);
+}
+html[data-theme="dark"] body,
+html[data-theme="dark"] main,
+html[data-theme="dark"] .workspace,
+html[data-theme="dark"] .content{background:var(--canvas);color:var(--ink)}
+html[data-theme="dark"] .topbar{
+  background:rgba(18,30,25,.98);
+  color:var(--ink);
+  border-color:var(--line);
+}
+html[data-theme="dark"] :is(.panel,.metrics article,.data-row,.search,.round,.panel-title button,.workspace-toolbar,.workspace-summary article,.workspace-card,.settings-tree,.settings-section-body,.people-table-row,.employee-detail,.person-detail,.wizard-dialog,.client-dialog,.client-dialog-head,.client-form-actions,.role-presets button,.access-controls label,.menu-toggle,.review-access,.workspace-button,.mini-action,.settings-person button,.settings-options button,.user-access-tools input,.user-access-tools select,.user-access-tools button,.team-summary button,.user-row-actions button,.settings-field input,.settings-field select,.people-tools input,.people-tools select,.activation-add input,.workspace-create input,.employee-controls input,.employee-controls select,.task-access input,.task-access select){
+  background:var(--white);
+  color:var(--ink);
+  border-color:var(--line);
+}
+html[data-theme="dark"] :is(h1,h2,h3,h4,strong,b,.row-main b,.staff-identity strong,.workspace-card-title){color:var(--ink)}
+html[data-theme="dark"] :is(p,small,.muted,.panel-title p,.row-main small,.task small,.staff-identity span,.breadcrumb,.table-head){color:var(--muted)}
+html[data-theme="dark"] :is(input,select,textarea)::placeholder{color:#91a198;opacity:1}
+html[data-theme="dark"] :is(input,select,textarea):focus{
+  outline:3px solid rgba(127,195,158,.28);
+  border-color:#7fc39e;
+}
+html[data-theme="dark"] .ui-toggle{
+  background:#24362e;
+  color:#f5faf7;
+  border-color:#71867b;
+  box-shadow:0 2px 10px rgba(0,0,0,.3);
+}
+html[data-theme="dark"] .ui-toggle:hover,
+html[data-theme="dark"] .ui-toggle:focus-visible{
+  background:#30483d;
+  border-color:#9dcbb5;
+  box-shadow:0 0 0 3px rgba(157,203,181,.24);
+}
+html[data-theme="dark"] :is(.primary,.primary-action,.people-add,.user-access-tools>button,.wizard-steps>span.active){
+  background:#9f421f;
+  border-color:#c76a3e;
+  color:#fff;
+}
+html[data-theme="dark"] :is(.primary:hover,.primary-action:hover,.people-add:hover,.user-access-tools>button:hover){background:#b95024}
+html[data-theme="dark"] :is(.status-chip.pending,.approval-step.current,.security-note,.rbac-note,.client-form-note,.role-director){
+  background:#342b18;
+  color:#f4d99a;
+  border-color:#806d3b;
+}
+html[data-theme="dark"] .prototype-lock{
+  background:#351f1c;
+  color:#f1c9c2;
+  border-color:#80524b;
+}
+html[data-theme="dark"] :is(.danger-word,.danger-action){color:#fff}
+html[data-theme="dark"] .data-row:hover,
+html[data-theme="dark"] .people-table-row:hover{background:#263a31}
+html[data-theme="dark"] .status{background:#244234;color:#bce5ce}
+html[data-theme="dark"] .insight{
+  background:linear-gradient(135deg,#36271e,#1a2822);
+  color:var(--ink);
+  border-color:#72513b;
+}
+html[data-theme="dark"] a{color:#8fcdb0}
+html[data-theme="dark"] a:hover{color:#b8e4cf}
+@media(prefers-contrast:more){
+  html[data-theme="dark"]{--ink:#fff;--muted:#d8e2dd;--line:#71847b}
+}
+
+
+</style>
+<link rel="stylesheet" href="responsive.css?v=1">
+<link rel="stylesheet" href="screens/adaptive.css?v=1">
+<link rel="stylesheet" href="navigation-workspaces.css?v=1">
+<link rel="stylesheet" href="brand-dashboard.css?v=2">
+<link rel="icon" href="../../coldwhiteagle.jpg" type="image/jpeg">
+<link rel="stylesheet" href="../../preview-chrome.css">
+<script src="../../preview-chrome.js" defer></script>
+</head>
+<body>
+<main class="app">
+ <aside class="sidebar">
+  <div class="brand"><span class="brand-mark">G</span><span>Gabriel Services<small>People, beautifully managed</small></span></div>
+  <div class="side-context"><small>WORKSPACE</small><strong id="workspaceName"></strong></div>
+  <nav class="side-nav" id="sideNav" aria-label="Dashboard navigation"></nav>
+  <div class="side-bottom"><button data-action="Settings opened"><i>⚙</i><span>Settings</span></button></div>
+ </aside>
+ <section class="workspace">
+  <header class="topbar"><div class="top-actions"><label class="search"><span>⌕</span><input id="search" aria-label="Search screen" placeholder="Search"></label><button class="round notification-button" data-action="3 notifications ready" aria-label="Notifications: 3 unread" title="Notifications"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg><em></em></button></div></header>
+  <div class="content">
+   <div class="breadcrumb"><span id="crumbRole"></span> <span>/</span> <span id="crumbScreen"></span></div>
+   <section class="welcome"><div><span class="eyebrow" id="eyebrow"></span><h1 id="title"></h1><p id="subtitle"></p></div><button class="primary" id="primary"></button></section>
+   <section class="metrics" id="metrics"></section>
+   <section class="dashboard-grid">
+    <article class="panel"><div class="panel-title"><div><h2 id="workspaceTitle"></h2><p>Ordered by priority and recent activity</p></div><button data-action="Filters opened">Filter ⌄</button></div><div class="table-head"><span>Item</span><span>Status</span><span>Progress</span></div><div id="rowList"></div></article>
+    <aside class="right-stack"><article class="panel"><div class="panel-title"><div><h2>Next actions</h2><p>3 items to move forward</p></div></div><div id="tasks"></div></article><article class="insight"><span>✦ SMART INSIGHT</span><h2>Best next move</h2><p id="insight"></p><button data-action="Recommendation opened">View recommendation →</button></article></aside>
+   </section>
+  </div>
+ </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const businessName="Gabo Services";
+const roles={
+ freelance:{label:"Freelance",plan:"Solo · $8.99/mo",person:"Maya Chen",menu:[["overview","⌂","Overview"],["clients","◉","Clients"],["projects","◇","Projects & milestones"],["candidates","◎","Candidates"],["time","◷","Time & expenses"],["invoices","▤","Invoices & payments"],["documents","□","Documents"],["calendar","◫","Calendar"]]},
+ independent:{label:"Independent Recruiter",plan:"Independent · $22/mo",person:"Alex Morgan",menu:[["overview","⌂","Overview"],["requisitions","◇","Job requisitions"],["talent","◎","Talent pool"],["pipeline","⇢","Pipeline"],["interviews","◷","Interviews"],["approvals","✓","Client approvals"],["clients","◉","Client accounts"],["placements","▤","Placements & fees"],["calendar","◫","Calendar"]]},
+ hrpro:{label:"HR Pro",plan:"Professional · Premium",person:"Gabo Admin",menu:[["overview","⌂","Overview"],["people","◎","Employee records"],["recruiting","◇","Recruiting"],["onboarding","✓","Onboarding"],["timeoff","◷","Time & leave"],["performance","↗","Performance"],["documents","▤","Documents & policies"],["analytics","◫","People analytics"],["compliance","□","Compliance"]]},
+ smb:{label:businessName,plan:"Business · Premium",person:"Elena Park",menu:[["overview","⌂","Overview"],["team","◎","People directory"],["hiring","◇","Hiring"],["onboarding","✓","Onboarding"],["timeoff","◷","Time & leave"],["benefits","♡","Benefits"],["businessapprovals","!","Approvals"],["documents","□","Documents"],["reports","↗","Reports"]]},
+ talent:{label:"Consumer / Talent",plan:"Talent · Free",person:"Jordan Lee",menu:[["overview","⌂","My overview"],["profile","◎","Profile"],["discover","⌕","Discover jobs"],["saved","♡","Saved jobs"],["applications","◇","Job tracker"],["interviews","◷","Interviews"],["alerts","!","Job alerts"],["documents","□","Documents"],["career","↗","Career tools"]]}
+};
+const definitions={overview:["Daily overview","The decisions that need your attention today.","Create task"],clients:["Client workspace","Manage relationships, service health and the next promised action.","Add client"],projects:["Projects","See scope, delivery risk and milestones without switching tools.","New project"],candidates:["Candidate desk","Source, screen and move talent through every client pipeline.","Add candidate"],time:["Time & expenses","Capture billable work and reimbursable costs by client.","Log time"],invoices:["Invoices","Create, send and track client billing from completed work.","New invoice"],documents:["Documents","Keep important files organized, current and ready to share.","Upload document"],requisitions:["Job requisitions","Prioritize open roles, owners, budgets and hiring progress.","Open requisition"],talent:["Talent pool","Search qualified people and build reusable talent communities.","Add talent"],pipeline:["Recruiting pipeline","See candidates by stage and remove hiring bottlenecks.","Move candidate"],interviews:["Interview center","Coordinate panels, scorecards and candidate communication.","Schedule interview"],placements:["Placements & fees","Monitor accepted offers, guarantees and recruiting revenue.","Record placement"],people:["People directory","One reliable view of employment, team and contact details.","Add person"],recruiting:["Recruiting","Plan headcount and guide candidates from application to offer.","Create job"],onboarding:["Onboarding","Give every new hire a clear, complete first-week experience.","Start onboarding"],performance:["Performance","Keep goals, feedback and growth conversations moving.","Create review"],engagement:["Engagement","Understand sentiment and act on the themes that matter.","Launch pulse"],analytics:["People analytics","Turn workforce signals into clear, defensible decisions.","Build report"],compliance:["Compliance center","Keep policies, acknowledgements and required actions current.","Add control"],team:["My team","Manage employee records and today’s manager actions.","Add employee"],hiring:["Hiring","Fill priority roles with a consistent candidate experience.","Post job"],payroll:["Payroll","Review changes and make the next pay run ready.","Review payroll"],timeoff:["Time & attendance","Resolve exceptions, approve leave and understand coverage.","Review requests"],benefits:["Benefits","Manage enrollment, eligibility and employee questions.","Open enrollment"],reports:["Reports","Use current workforce data to answer business questions.","Create report"],profile:["Your profile","Present your experience, strengths and work preferences.","Edit profile"],discover:["Discover jobs","Focused opportunities selected around your skills and goals.","Set preferences"],saved:["Saved jobs","Compare promising roles and decide where to apply next.","Compare jobs"],applications:["Applications","Track every application, next step and employer update.","Add application"],assessments:["Assessments","Complete requested skills checks and share verified results.","Start assessment"],calendar:["Calendar","See interviews, deadlines, milestones and follow-ups in one schedule.","Add event"],approvals:["Client approvals","Keep client decisions, requested changes and due dates together.","Request approval"],businessapprovals:["Approvals","Review company requests, responsible owners and due dates in one place.","Review approvals"],alerts:["Job alerts","Manage focused alerts for roles matching your preferences.","Create alert"],career:["Career tools","Prepare applications, interviews and professional development steps.","Open career tools"]};
+const metrics={freelance:[["Active clients","4","+1 this month"],["Open projects","7","3 need attention"],["Candidates","42","+12 this week"],["Monthly revenue","$4,860","82% of goal"]],independent:[["Open searches","18","5 priority"],["Active candidates","64","+11 this week"],["Interviews","19","6 today"],["Placement fees","$12.4k","+14% MoM"]],hrpro:[["Headcount","286","+8 this quarter"],["Retention","94.6%","+2.1 points"],["Engagement","8.4/10","Top quartile"],["Open positions","23","11 on track"]],smb:[["Team members","68","+5 this month"],["Payroll ready","96%","2 items pending"],["Time off today","6","9% of team"],["Open roles","8","4 interviews"]],talent:[["Profile strength","88%","Add one reference"],["Applications","12","4 in review"],["Interviews","3","Next Tuesday"],["Profile views","46","+18 this week"]]};
+const records={freelance:[["Northstar hiring sprint","2 interviews today","On track","72%"],["Atlas onboarding","Policy pack awaiting review","Needs action","48%"],["Brightline audit","Client feedback received","On track","86%"]],independent:[["Senior Product Designer","Northstar · 8 candidates","Priority","Interview"],["People Operations Lead","Atlas · 12 candidates","On track","Screening"],["Data Analyst","Brightline · 5 candidates","New","Sourcing"]],hrpro:[["Product organization","84 employees · 3 openings","Healthy","94% retained"],["Operations","112 employees · 7 actions","Review","91% retained"],["Customer team","90 employees · 4 openings","Healthy","97% retained"]],smb:[["Payroll approval","2 changes need review","Due today","96% ready"],["Warehouse associate","34 applicants","Interviewing","4 interviews"],["Time-off coverage","Operations · Friday","Review","3 people"]],talent:[["People Operations Specialist","Northstar · Hybrid","Interview","92% match"],["HR Coordinator","Atlas · Remote","In review","88% match"],["Talent Associate","Brightline · Quito","Saved","86% match"]]};
+let activeRole="independent",activeScreen="overview";const $=id=>document.getElementById(id);
+function notify(message){const t=$("toast");t.textContent=message;t.classList.add("show");clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.classList.remove("show"),2100)}
+function screen(){const r=roles[activeRole],m=r.menu.find(x=>x[0]===activeScreen),d=definitions[activeScreen]||definitions.overview;return{role:r,menu:m,title:activeScreen==="overview"?({freelance:"Good morning, Maya",independent:"Your recruiting desk",hrpro:"People operations command center",smb:"Company overview",talent:"Welcome back, Jordan"}[activeRole]):d[0],subtitle:d[1],action:d[2]}}
+function renderRows(){const q=$("search").value.toLowerCase(),list=records[activeRole].filter(r=>r.join(" ").toLowerCase().includes(q));$("rowList").innerHTML=list.length?list.map(r=>`<button class="data-row" data-action="${r[0]} opened"><span class="row-main"><b>${r[0]}</b><small>${r[1]}</small></span><span class="status">${r[2]}</span><strong>${r[3]}</strong><em>›</em></button>`).join(""):`<div class="empty">No items match “${$("search").value}”.</div>`;bindActions()}
+function render(){const s=screen(),r=s.role,m=s.menu;$("workspaceName").textContent=r.label;$("sideNav").innerHTML=r.menu.map(x=>`<button data-screen="${x[0]}" class="${x[0]===activeScreen?"active":""}"><i>${x[1]}</i><span>${x[2]}</span></button>`).join("");$("crumbRole").textContent=r.label;$("crumbScreen").textContent=m[2];$("eyebrow").textContent=`${r.label} dashboard`;$("title").textContent=s.title;$("subtitle").textContent=s.subtitle;$("primary").textContent=`＋ ${s.action}`;$("primary").dataset.action=`${s.action} opened`;$("workspaceTitle").textContent=`${m[2]} workspace`;$("metrics").innerHTML=metrics[activeRole].map((x,i)=>`<article><i>${["◉","↗","◇","◎"][i]}</i><div><span>${x[0]}</span><strong>${x[1]}</strong><small>${x[2]}</small></div></article>`).join("");$("tasks").innerHTML=records[activeRole].map((x,i)=>`<label class="task"><input type="checkbox"><span><b>${i?`Review ${x[0]}`:s.action}</b><small>${i?"This week":"Today"}</small></span></label>`).join("");$("insight").textContent=activeScreen==="overview"?"One focused action can clear today’s largest bottleneck. Open the first item to see the recommended next step.":`The ${m[2].toLowerCase()} view is prioritized by urgency and impact so you can act without searching through reports.`;$("search").value="";renderRows();bindControls()}
+function bindControls(){document.querySelectorAll("[data-screen]").forEach(b=>b.onclick=()=>{activeScreen=b.dataset.screen;render()});document.querySelectorAll('.task input').forEach(c=>c.onchange=()=>notify(c.checked?"Task completed":"Task restored"));bindActions()}
+function bindActions(){document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>notify(b.dataset.action))}
+$("search").addEventListener("input",renderRows);render();
+</script>
+
+<script src="../../ui-preferences.js" defer></script>
+<script src="screens/adaptive.js?v=1" defer></script>
+<script src="navigation-workspaces.js?v=1"></script>
+</body>
+</html>
