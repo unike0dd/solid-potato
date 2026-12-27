@@ -1,506 +1,72 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; media-src 'self' blob:; connect-src 'none'; object-src 'none'; frame-src 'self' blob:; form-action 'none'; base-uri 'none'">
-
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover"
-  >
-
-  <title>Gabo Services | Unified HR Platform & Dashboards</title>
-
-  <meta
-    name="description"
-    content="A unified Gabo Services experience connecting HR recruitment, onboarding, talent, and role-based dashboard concepts."
-  >
-
-  <meta name="theme-color" content="#153f36">
-
-  <!--
-    The white eagle, navy field, and gold detailing convey dependable remote
-    administrative support while echoing the site's blue, cream, and gold palette.
-  -->
-  <link rel="icon" href="coldwhiteagle.jpg" type="image/jpeg">
-  <link rel="apple-touch-icon" href="coldwhiteagle.jpg">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="brand-theme.css">
-  <link rel="stylesheet" href="screens/adaptive.css?v=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#153f36">
+<meta name="description" content="Gabo Services front end concept for business, HR and talent workspaces.">
+<title>Gabo Services · Front end</title>
 <style>
-/* Language and theme controls */
-.ui-preferences{display:flex;align-items:center;gap:7px;z-index:50}
-.ui-toggle{min-width:44px;height:34px;padding:0 10px;border:1px solid var(--line,#d8dee3);border-radius:9px;background:var(--white,#fff);color:var(--ink,#1b2b38);font:700 11px/1 system-ui,sans-serif;cursor:pointer;box-shadow:0 2px 8px rgba(20,35,48,.08);transition:background .2s,color .2s,border-color .2s}
-.ui-toggle:hover,.ui-toggle:focus-visible{border-color:var(--orange,#ed7338);outline:2px solid transparent;box-shadow:0 0 0 3px rgba(237,115,56,.18)}
-html[data-theme="dark"]{color-scheme:dark;--ink:#ecf2f5;--muted:#aebbc4;--line:#3a4b58;--canvas:#121b22;--white:#1d2a34;--nav:#17232d;--nav2:#101920;--orange-soft:#3a291f;--shadow:0 8px 24px rgba(0,0,0,.28)}
-html[data-theme="dark"] body,html[data-theme="dark"] main,html[data-theme="dark"] .workspace{background:#121b22;color:#ecf2f5}
-html[data-theme="dark"] .topbar,html[data-theme="dark"] .panel,html[data-theme="dark"] .metrics article,html[data-theme="dark"] .data-row,html[data-theme="dark"] .role-tabs button[aria-selected=true],html[data-theme="dark"] .search,html[data-theme="dark"] .round,html[data-theme="dark"] .panel-title button,html[data-theme="dark"] .ui-toggle{background:#1d2a34;color:#ecf2f5;border-color:#3a4b58}
-html[data-theme="dark"] .role-tabs{background:#14202a}
-html[data-theme="dark"] .data-row:hover{background:#263640}
-html[data-theme="dark"] .insight{background:linear-gradient(135deg,#35271f,#1d2a34);border-color:#63432f}
-html[data-theme="dark"] .task,html[data-theme="dark"] .data-row,html[data-theme="dark"] .table-head{border-color:#33444f}
-html[data-theme="dark"] img{filter:brightness(.88)}
-@media(max-width:720px){.ui-preferences{position:fixed;right:10px;bottom:74px}.ui-toggle{height:38px;background:#fff;color:#1b2b38}}
-
-/* Landing navigation: coordinated surfaces and readable labels in both themes. */
-.site-header {
-  gap: 20px;
-  flex-wrap: nowrap;
-  min-height: 96px;
-  padding: 18px clamp(22px, 2.4vw, 40px);
-}
-.site-header .brand { flex-shrink: 0; font-size: clamp(31px, 2.6vw, 40px); }
-.site-header .desktop-nav { gap: clamp(14px, 1.4vw, 24px); flex-wrap: nowrap; font-size: 15px; }
-.site-header .header-cta { min-height: 48px; padding-inline: 18px; gap: 14px; font-size: 15px; }
-.site-header .mobile-menu nav { max-width: calc(100vw - 44px); }
-.site-header .desktop-nav a,
-.site-header .header-cta,
-.site-header .mobile-menu summary { white-space: nowrap; overflow-wrap: normal; flex-shrink: 0; }
-.site-header .ui-preferences { flex-shrink: 0; }
-.site-header .desktop-nav a:focus-visible { border-bottom-color: var(--gold); }
-html[data-theme="dark"] .site-header {
-  background: #1d2a34;
-  border-color: #3a4b58;
-  box-shadow: 0 1px 0 rgba(255,255,255,.06);
-}
-html[data-theme="dark"] .site-header .brand,
-html[data-theme="dark"] .site-header .desktop-nav a { color: #ecf2f5; }
-html[data-theme="dark"] .site-header .desktop-nav a:hover,
-html[data-theme="dark"] .site-header .desktop-nav a:focus-visible { color: #f2c96f; }
-html[data-theme="dark"] .site-header .mobile-menu summary,
-html[data-theme="dark"] .site-header .mobile-menu nav {
-  background: #1d2a34;
-  color: #ecf2f5;
-  border-color: #3a4b58;
-}
-html[data-theme="dark"] .site-header .mobile-menu nav a:hover,
-html[data-theme="dark"] .site-header .mobile-menu nav a:focus-visible {
-  background: #30434f;
-  color: #f2c96f;
-}
-html[data-theme="dark"] .hero h1 { color: #ecf2f5; }
-html[data-theme="dark"] .hero h1 span,
-html[data-theme="dark"] .hero .eyebrow,
-html[data-theme="dark"] .hero .text-action { color: #9ecfe0; }
-/* Switch to the compact menu before translated labels crowd the header. */
-@media (max-width:1300px) {
-  html[lang="es"] .site-header .desktop-nav { display: none; }
-  html[lang="es"] .site-header .mobile-menu { display: block; }
-  html[lang="es"] .site-header .header-cta { margin-left: auto; }
-}
-@media (max-width:760px) {
-  .site-header { min-height: 82px; gap: 12px; }
-}
-@media (min-width:721px) and (max-width:900px) {
-  .site-header .header-cta { display: none; }
-}
+:root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#19382f;background:#fbf8f1;--green:#153f36;--deep:#0e3029;--gold:#d6a13c;--cream:#fbf8f1;--paper:#fffdf8;--line:#dfded4;--muted:#5d6e68}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #d6a13c;outline-offset:3px}
+.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:white;padding:10px;z-index:100}
+.site-header{height:76px;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 clamp(18px,5vw,72px);background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10}
+.brand{text-decoration:none;font-weight:850;letter-spacing:-.035em;font-size:22px;color:var(--green)}.brand-mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:8px;border-radius:9px;background:var(--green);color:var(--gold);font:700 25px Georgia,serif}
+.header-actions{display:flex;gap:12px;align-items:center}.header-actions a{text-decoration:none;font-weight:700;font-size:14px}.button{border:0;border-radius:11px;min-height:46px;padding:12px 18px;background:var(--green);color:white;font-weight:750;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}.button:hover{background:#246150}.button.gold{background:var(--gold);color:#1b3029}.button.gold:hover{background:#e9b653}.button.secondary{background:var(--paper);color:var(--green);border:1px solid #b8c7bd}.button.small{min-height:40px;padding:9px 14px}.section{max-width:1220px;margin:auto;padding:clamp(50px,7vw,100px) clamp(20px,5vw,60px)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,.85fr);align-items:center;gap:clamp(26px,6vw,90px);min-height:610px}.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:#806552}.hero h1{font:500 clamp(42px,5vw,76px)/1.04 Georgia,serif;letter-spacing:-.04em;margin:20px 0}.hero h1 em{font-style:normal;color:#af8129}.lead{font-size:clamp(17px,1.8vw,21px);line-height:1.55;color:#496158;max-width:590px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.globe-wrap{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 68% 26%,#ffdea5 0%,#edbd6d 12%,transparent 42%),radial-gradient(circle at 50% 55%,#113b4e,#071d2b 72%);box-shadow:0 25px 65px #173d3533;position:relative;overflow:hidden}.globe-wrap:before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 26% 22%,#84bbbf,#2c738d 48%,#154256 74%);box-shadow:inset -30px -22px 45px #071c31,0 0 45px #eab65a99}.globe{position:relative;width:73%;height:73%;filter:drop-shadow(2px 2px 3px #073247);opacity:.78}.globe path{fill:#9dbf8b}.globe-label{position:absolute;bottom:13%;background:#fffdf8ee;color:#153f36;border-radius:30px;padding:9px 14px;font-size:12px;font-weight:750}
+.features{background:#eaf0e9;border-top:1px solid #d4e0d5;border-bottom:1px solid #d4e0d5}.features .section{padding-top:48px;padding-bottom:48px}.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.features h3{font-size:18px;margin:0 0 7px}.features p{color:var(--muted);line-height:1.55;margin:0}
+.section-title{font:500 clamp(32px,3.5vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0 12px}.section-intro{color:var(--muted);max-width:640px;line-height:1.6}
+.workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.workspace-card{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-height:215px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--green);box-shadow:0 8px 20px #173d350a}.workspace-card:hover,.workspace-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}.workspace-card strong{font:500 25px Georgia,serif;margin-bottom:10px}.workspace-card span{color:var(--muted);line-height:1.5}.workspace-card b{margin-top:auto;padding-top:18px;font-size:14px;color:#8e641e}
+.view[hidden],.panel[hidden],.field[hidden]{display:none!important}.view{min-height:calc(100vh - 76px)}.auth-layout{display:grid;grid-template-columns:1fr .85fr;min-height:calc(100vh - 76px)}.auth-left{padding:clamp(32px,6vw,90px);display:flex;flex-direction:column;justify-content:center}.auth-left h1{font:500 clamp(36px,4vw,56px)/1.12 Georgia,serif;margin:10px 0}.auth-left>p{color:var(--muted);line-height:1.5}.auth-card{max-width:570px;background:var(--paper);padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:17px;box-shadow:0 20px 55px #153f3614;margin-top:22px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.tabs button{min-height:50px;border-radius:9px;background:#f2ede2;border:1px solid #cfc2af;color:var(--green);font-weight:800}.tabs button[aria-selected="true"]{background:var(--green);color:white;border-color:var(--green)}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-weight:750;font-size:14px}.field input,.field select{height:48px;width:100%;border:1px solid #a9b9ad;border-radius:9px;padding:0 12px;background:white;color:#19382f}.form-note{font-size:13px;color:var(--muted);line-height:1.5}.auth-right{background:#102d30;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,6vw,90px);overflow:hidden;position:relative}.auth-right h2{font:500 clamp(36px,4vw,58px)/1.08 Georgia,serif;position:relative;z-index:1}.auth-right p{position:relative;z-index:1;line-height:1.6;max-width:420px}.auth-orb{position:absolute;border-radius:50%;width:min(50vw,520px);aspect-ratio:1;right:-20%;bottom:-30%;background:radial-gradient(circle at 30% 25%,#e0b065,#317b91 35%,#173e5b 65%,#092330 80%);box-shadow:0 0 65px #d6a13c66}
+.dashboard{max-width:1320px;margin:auto;padding:24px clamp(16px,3vw,40px) 70px}.dashboard-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.dashboard h1{font:500 clamp(30px,3vw,44px) Georgia,serif;margin:6px 0}.dashboard-top p{color:var(--muted);margin:0}.dashboard-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dashboard-tools select{height:42px;border:1px solid #bacac0;border-radius:9px;background:var(--paper);padding:0 10px;color:var(--green)}.dashboard-nav{display:flex;overflow-x:auto;gap:8px;border-bottom:1px solid var(--line);margin:28px 0 22px;padding-bottom:9px}.dashboard-nav button{white-space:nowrap;border:0;border-radius:9px;padding:12px 16px;background:transparent;color:var(--muted);font-weight:750}.dashboard-nav button[aria-selected="true"]{background:var(--green);color:white}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:17px}.metric,.dash-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}.metric span{font-size:13px;color:var(--muted)}.metric strong{display:block;font:500 32px Georgia,serif;margin:8px 0 2px}.metric small{color:#577c5d}.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.dash-card h2{font-size:19px;margin:0 0 16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:15px 0}.row:first-of-type{border-top:0}.row strong{display:block;font-size:14px}.row small{display:block;color:var(--muted);margin-top:3px}.tag{border-radius:20px;background:#eaf4e8;color:#326a4e;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.dash-card p{color:var(--muted);line-height:1.6}.dash-card .button{margin-top:8px}.demo-note{font-size:13px;color:var(--muted);margin:24px 0}.footer{text-align:center;padding:35px 20px;background:var(--deep);color:#d4e5da;font-size:13px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0}.globe-wrap{max-width:470px;width:100%;justify-self:center}.auth-layout{grid-template-columns:1fr}.auth-right{min-height:250px}.auth-orb{width:310px;right:-70px;bottom:-220px}.workspace-grid{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.site-header{height:64px}.header-actions .desktop-link{display:none}.brand{font-size:18px}.brand-mark{width:30px;height:30px}.section{padding:55px 20px}.hero{gap:30px}.globe-wrap{width:min(100%,350px)}.features-grid,.workspace-grid,.metrics{grid-template-columns:1fr}.workspace-card{min-height:165px}.auth-left{padding:32px 18px}.auth-right{padding:28px 22px}.dashboard-nav{margin-top:20px}.row{align-items:flex-start;flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.workspace-card{transition:none}}
 </style>
 </head>
-
 <body>
-  <main>
-    <header class="site-header">
-      <a
-        class="brand"
-        href="#top"
-        aria-label="Gabo Services home"
-      >
-        Gabo Services
-      </a>
-
-      <nav
-        class="desktop-nav"
-        aria-label="Primary navigation"
-      >
-        <a href="#platform">Platform</a>
-        <a href="#audiences">Who it serves</a>
-        <a href="#workspaces">Workspaces</a>
-        <a href="#plans">Plans</a>
-        <a href="#about">About</a>
-        <a href="auth.html">Sign in</a>
-      </nav>
-
-      <a
-        class="button button-green header-cta"
-        href="#plans"
-      >
-        View dashboards <span aria-hidden="true">→</span>
-      </a>
-
-      <details class="mobile-menu">
-        <summary aria-label="Open navigation">Menu</summary>
-
-        <nav aria-label="Mobile navigation">
-          <a href="#platform">Platform</a>
-          <a href="#audiences">Who it serves</a>
-          <a href="#workspaces">Workspaces</a>
-          <a href="#plans">Plans</a>
-          <a href="#about">About</a>
-          <a href="auth.html">Sign in</a>
-          <a href="auth.html?mode=signup">Create account</a>
-          <a href="#plans">View dashboards</a>
-        </nav>
-      </details>
-    </header>
-
-    <section class="hero" id="top">
-      <div class="hero-copy">
-        <p class="eyebrow">
-          Recruitment · Onboarding · Workforce support
-        </p>
-
-        <h1>
-          Human opportunity,
-          <span>clearly connected.</span>
-        </h1>
-
-        <p class="hero-text">
-          Gabo Services is a resource-driven HR platform connecting
-          professionals, growing businesses, and talent.
-        </p>
-
-        <div class="hero-actions">
-          <a class="button button-gold" href="#platform">
-            Explore the platform
-            <span aria-hidden="true">→</span>
-          </a>
-
-          <a class="text-action" href="#workspaces">
-            View workspace dashboards
-            <span aria-hidden="true">→</span>
-          </a>
-        </div>
-      </div>
-
-      <div class="hero-visual">
-        <div class="arch-frame">
-          <img
-            src="exec-professionals-meeting.png"
-            alt="HR professionals collaborating in a welcoming workspace"
-          >
-        </div>
-
-        <div class="hero-note">
-          <span>People first</span>
-          <strong>Better together.</strong>
-        </div>
-      </div>
-    </section>
-
-    <section
-      class="principles"
-      aria-label="Platform principles"
-    >
-      <article>
-        <span class="principle-icon">◇</span>
-
-        <div>
-          <strong>Tenant-aware</strong>
-          <p>Clear organizational boundaries.</p>
-        </div>
-      </article>
-
-      <article>
-        <span class="principle-icon">◎</span>
-
-        <div>
-          <strong>Role-focused</strong>
-          <p>Relevant work for each participant.</p>
-        </div>
-      </article>
-
-      <article>
-        <span class="principle-icon">✦</span>
-
-        <div>
-          <strong>Human accountable</strong>
-          <p>Technology supports professional judgment.</p>
-        </div>
-      </article>
-    </section>
-
-    <section class="section platform" id="platform">
-      <div class="section-intro">
-        <p class="kicker">One coordinated platform</p>
-
-        <h2>
-          A clearer path from recruitment to readiness.
-        </h2>
-      </div>
-
-      <div class="stage-grid">
-        <article>
-          <span>01</span>
-          <h3>Recruit</h3>
-
-          <p>
-            Organize roles, talent, interviews, and decisions
-            in one clear workflow.
-          </p>
-        </article>
-
-        <article>
-          <span>02</span>
-          <h3>Onboard</h3>
-
-          <p>
-            Guide people and teams through defined next steps
-            and responsibilities.
-          </p>
-        </article>
-
-        <article>
-          <span>03</span>
-          <h3>Support</h3>
-
-          <p>
-            Keep workforce activity visible, focused,
-            and accountable.
-          </p>
-        </article>
-      </div>
-    </section>
-
-    <section class="audience-section" id="audiences">
-      <div class="section-intro compact">
-        <p class="kicker">
-          Designed for people and growing teams
-        </p>
-
-        <h2>Three focused experiences.</h2>
-      </div>
-
-      <div class="audience-grid">
-        <article class="green">
-          <span>For professionals</span>
-          <h3>Independent HR</h3>
-
-          <p>
-            Practical tools for recruiters, HR professionals,
-            and consultants.
-          </p>
-
-          <a
-            href="auth.html?dashboard=independentHR"
-            aria-label="Sign in to the Independent HR dashboard"
-          >
-            See the workspace
-            <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="blue">
-          <span>For organizations</span>
-          <h3>Growing SMBs</h3>
-
-          <p>
-            A simpler way to coordinate hiring, onboarding,
-            and authorized staff.
-          </p>
-
-          <a
-            href="auth.html?dashboard=smb"
-            aria-label="Sign in to the SMB Growth dashboard"
-          >
-            See the workspace
-            <span aria-hidden="true">→</span>
-          </a>
-        </article>
-
-        <article class="gold">
-          <span>For individuals</span>
-          <h3>Talent</h3>
-
-          <p>
-            A respectful journey with clear opportunities,
-            progress, and next steps.
-          </p>
-
-          <a
-            href="auth.html?dashboard=consumer"
-            aria-label="Sign in to the Talent dashboard"
-          >
-            See the workspace
-            <span aria-hidden="true">→</span>
-          </a>
-        </article>
-      </div>
-    </section>
-
-    <section class="section workspaces" id="workspaces">
-      <div class="section-intro split">
-        <div>
-          <p class="kicker">Role-based workspaces</p>
-
-          <h2>
-            The right view for the work at hand.
-          </h2>
-        </div>
-
-        <p>
-          Each workspace presents relevant information while
-          respecting role and tenant boundaries.
-        </p>
-      </div>
-
-      <div class="workspace-grid">
-        <article>
-          <span class="workspace-check" aria-hidden="true">✓</span>
-
-          <div>
-            <h3>SMB</h3>
-            <p>Roles, candidates, onboarding, and team access.</p>
-          </div>
-        </article>
-
-        <article>
-          <span class="workspace-check" aria-hidden="true">✓</span>
-
-          <div>
-            <h3>Staff</h3>
-            <p>Assigned work within approved responsibilities.</p>
-          </div>
-        </article>
-
-        <article>
-          <span class="workspace-check" aria-hidden="true">✓</span>
-
-          <div>
-            <h3>Applicant / Talent</h3>
-            <p>Profile, opportunities, progress, and onboarding.</p>
-          </div>
-        </article>
-      </div>
-
-      <div class="dashboard-callout">
-        <div>
-          <p class="kicker light">Interactive sample</p>
-          <h2>Explore every dashboard.</h2>
-
-          <p>
-            Explore the five workspace previews with sample data.
-          </p>
-        </div>
-
-        <a class="button button-gold" href="#plans">
-          Open dashboards
-          <span aria-hidden="true">→</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="plans section" id="plans">
-      <div class="section-intro">
-        <p class="kicker">Premium plans</p>
-        <h2>Start simply. Grow with purpose.</h2>
-      </div>
-
-      <div class="plan-grid">
-        <a class="plan-card" href="auth.html?dashboard=freelance" aria-label="Sign in to the Freelancers dashboard">
-          <span>01</span>
-          <h3>Freelancers</h3>
-
-          <p>
-            Organize independent recruiting activity with clarity.
-          </p>
-          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
-        </a>
-
-        <a class="plan-card" href="auth.html?dashboard=independentHR" aria-label="Sign in to the Independent HR dashboard">
-          <span>02</span>
-          <h3>Independent HR</h3>
-
-          <p>
-            Build credible talent pipelines and move every
-            opportunity forward.
-          </p>
-          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
-        </a>
-
-        <a class="plan-card featured" href="auth.html?dashboard=hrpro" aria-label="Sign in to the HR Professional dashboard">
-          <span>03</span>
-          <h3>HR Professional</h3>
-
-          <p>
-            Bring recruiting, interviews, onboarding, and candidate
-            communication into one workspace.
-          </p>
-          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
-        </a>
-
-        <a class="plan-card" href="auth.html?dashboard=smb" aria-label="Sign in to the Growing SMBs dashboard">
-          <span>04</span>
-          <h3>Growing SMBs</h3>
-
-          <p>
-            Access practical HR resources and outstanding talent
-            without enterprise complexity.
-          </p>
-          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
-        </a>
-
-        <a class="plan-card" href="auth.html?dashboard=consumer" aria-label="Sign in to the Talent dashboard">
-          <span>05</span>
-          <h3>Talent</h3>
-
-          <p>
-            Create a strong profile, discover opportunities,
-            and follow every step of your journey.
-          </p>
-          <strong class="card-action">Open dashboard <span aria-hidden="true">→</span></strong>
-        </a>
-      </div>
-
-      <p class="roadmap">
-        Future roadmap: Recruitment Agency, HR Business,
-        and Enterprise.
-      </p>
-    </section>
-
-    <section class="gabo-io" id="about">
-      <div class="io-mark">g</div>
-
-      <div>
-        <p class="kicker light">Gabo IO</p>
-        <h2>Helpful guidance. Human decisions.</h2>
-
-        <p>
-          Gabo IO is designed to help users navigate the platform
-          and find the right next step. Authorized people remain
-          accountable for employment decisions.
-        </p>
-      </div>
-    </section>
-
-    <section class="closing">
-      <p class="kicker light">Gabo Services</p>
-
-      <h2>
-        Professional for leadership. Friendly for people.
-      </h2>
-
-      <a class="button button-gold" href="#top">
-        Review from the beginning
-        <span aria-hidden="true">→</span>
-      </a>
-    </section>
-
-    <footer>
-      <a class="brand" href="#top">Gabo Services</a>
-
-      <p>
-        HR recruitment, onboarding, and workforce coordination.
-      </p>
-
-      <p>
-        Interactive preview · Sample data only.
-      </p>
-    </footer>
-  </main>
-
-  <script src="script.js" defer></script>
-
-<script src="ui-preferences.js" defer></script>
-  <script src="screens/adaptive.js?v=1" defer></script>
-</body>
-</html>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+<a class="brand" href="#home" data-route="home"><span class="brand-mark" aria-hidden="true">g</span>Gabo Services</a>
+<div class="header-actions"><a class="desktop-link" href="#workspaces" data-route="home">Workspaces</a><button class="button small secondary" type="button" data-open-auth="signin">Sign in</button></div>
+</header>
+<main id="main">
+<div id="home" class="view">
+<section class="section hero"><div><p class="eyebrow">Recruitment · Onboarding · Workforce support</p><h1>Human opportunity,<br><em>clearly connected.</em></h1><p class="lead">A clear place for growing businesses, HR professionals and talent to find their next step.</p><div class="hero-actions"><a class="button gold" href="#workspaces">Explore workspaces <span aria-hidden="true">→</span></a><button class="button secondary" type="button" data-open-auth="signup">Create account preview</button></div></div>
+<div class="globe-wrap" role="img" aria-label="Illustrated globe showing worldwide connection"><svg class="globe" viewBox="0 0 400 400" aria-hidden="true"><path d="M61 98c32-35 85-53 114-45l13 22-27 17-8 34-31 8-11 33-30-7-19-38zm127 3 35-12 33 16 9 28-25 18-7 43-28 20-26-21 4-36-24-21zm79 107 41-12 30 18-7 34-21 11-3 43-28 19-18-31 8-39zm-156 26 34 10 17 36-13 45-24 18-27-51z"/></svg><div class="globe-label">Your business. Connected.</div></div></section>
+<div class="features"><div class="section features-grid"><div><h3>Recruit</h3><p>Bring roles, candidates and interviews into one clear journey.</p></div><div><h3>Onboard</h3><p>Guide people through defined next steps and responsibilities.</p></div><div><h3>Support</h3><p>See the work that matters to each workspace.</p></div></div></div>
+<section class="section" id="workspaces"><p class="eyebrow">Role-based workspaces</p><h2 class="section-title">The right view for the work at hand.</h2><p class="section-intro">Choose a workspace to explore its front end. Each view uses sample information and stays on this page.</p><div class="workspace-grid" id="workspace-grid"></div></section>
+</div>
+<div id="account" class="view" hidden><div class="auth-layout"><section class="auth-left" aria-labelledby="account-title"><p class="eyebrow">Gabo Services</p><h1 id="account-title">Welcome back.</h1><p>Explore the account flow and dashboard layout with sample information.</p><div class="auth-card"><div class="tabs" role="tablist" aria-label="Account access"><button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button></div><form id="account-form"><div class="field" id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" value="Jordan Taylor" readonly></div><div class="field"><label for="workspace-select">Workspace</label><select id="workspace-select" required></select></div><div class="field"><label for="email">Sample email address</label><input id="email" type="email" value="jordan@example.com" readonly></div><div class="field"><label for="password">Sample password</label><input id="password" type="password" value="preview-only" readonly></div><button class="button gold" type="submit" style="width:100%">View dashboard <span aria-hidden="true">→</span></button><p class="form-note">Front end preview only. This form does not create an account or sign you in.</p></form></div><p><a href="#home">← Back to home</a></p></section><aside class="auth-right"><div class="auth-orb" aria-hidden="true"></div><h2>Your business.<br>Connected.</h2><p>Connecting businesses, professionals and talent around the world.</p></aside></div></div>
+<div id="dashboard" class="view" hidden><div class="dashboard"><div class="dashboard-top"><div><p class="eyebrow">Gabo Services · Workspace preview</p><h1 id="dashboard-title">Your workspace</h1><p id="dashboard-subtitle"></p></div><div class="dashboard-tools"><label for="dashboard-select">View</label><select id="dashboard-select" aria-label="Choose dashboard"></select><a class="button secondary small" href="#home">Exit preview</a></div></div><div class="dashboard-nav" role="tablist" aria-label="Dashboard sections"><button type="button" role="tab" data-section="overview" aria-selected="true">Overview</button><button type="button" role="tab" data-section="activity" aria-selected="false">Activity</button><button type="button" role="tab" data-section="tasks" aria-selected="false">Tasks</button></div><div class="panel" id="overview-panel"><div class="metrics" id="metrics"></div><div class="dash-grid"><section class="dash-card"><h2 id="list-heading">Recent activity</h2><div id="activity-rows"></div></section><section class="dash-card"><h2>Next step</h2><p id="next-step"></p><button class="button secondary small" type="button" data-section-jump="tasks">View tasks →</button></section></div></div><div class="panel" id="activity-panel" hidden><section class="dash-card"><h2>Activity</h2><div id="activity-detail"></div></section></div><div class="panel" id="tasks-panel" hidden><section class="dash-card"><h2>Tasks</h2><div id="tasks-list"></div></section></div><p class="demo-note">Sample data only. Actions here change this local preview; no customer record is created.</p></div></div>
+</main><footer class="footer">Gabo Services · Human opportunity, clearly connected.</footer>
+<script>
+(()=>{
+"use strict";
+const workspaces={
+consumer:{name:"Talent",description:"Profile, opportunities and career progress.",metrics:[["Applications","3","2 in review"],["Interviews","1","Upcoming"],["Profile","85%","Ready to share"]],rows:[["Operations Coordinator","Casa Verde Market","Interview"],["Customer Support Specialist","Norte Studio","Review"],["Virtual Assistant","Sol & Mar","Received"]],next:"Review your interview details and keep your professional profile up to date.",tasks:["Review interview details","Update professional summary","Check application progress"]},
+smb:{name:"Growing SMBs",description:"Hiring, team activity and approvals.",metrics:[["Open roles","8","4 interviewing"],["Candidates","21","Across open roles"],["Approvals","2","Need review"]],rows:[["Warehouse associate","34 applicants","Interview"],["Office coordinator","12 applicants","Review"],["Customer support","8 applicants","Received"]],next:"Review your open roles and confirm the next interview steps.",tasks:["Review shortlisted candidates","Confirm interview schedule","Prepare onboarding checklist"]},
+freelance:{name:"Freelancers",description:"A focused workspace for independent recruiting.",metrics:[["Active clients","2","Current"],["Vacancies","5","Open"],["Candidates","73","In pipeline"]],rows:[["Operations coordinator","Casa Verde Market","Review"],["Support specialist","Norte Studio","Interview"],["Assistant","Sol & Mar","Received"]],next:"Follow up with clients on your active placements.",tasks:["Review client brief","Schedule candidate call","Update placement notes"]},
+independentHR:{name:"Independent HR",description:"Multiple client workspaces in one clear view.",metrics:[["Clients","6","Separate workspaces"],["Open roles","9","3 priority"],["Candidates","64","18 shortlisted"]],rows:[["Retail operations","Client workspace A","Review"],["People coordinator","Client workspace B","Interview"],["Support team","Client workspace C","Received"]],next:"Review approvals across your client workspaces.",tasks:["Check pending approvals","Review interview slate","Update client notes"]},
+hrpro:{name:"HR Professional",description:"Recruitment and people operations.",metrics:[["Open roles","12","4 priority"],["Candidates","86","24 shortlisted"],["New starters","7","This month"]],rows:[["Recruiting plan","People team","Review"],["New starter cohort","Onboarding","In progress"],["Policy update","Operations","Received"]],next:"Coordinate the next onboarding and recruiting priorities.",tasks:["Prepare new starter plan","Review candidate shortlist","Confirm policy update"]}
+};
+const order=["freelance","independentHR","hrpro","smb","consumer"];
+const labels={freelance:"Freelancers",independentHR:"Independent HR",hrpro:"HR Professional",smb:"Growing SMBs",consumer:"Talent"};
+const $=s=>document.querySelector(s);
+let active="consumer",mode="signin",section="overview";
+function escape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+for(const key of order){const opt=document.createElement("option");opt.value=key;opt.textContent=labels[key];$("#workspace-select").append(opt);$("#dashboard-select").append(opt.cloneNode(true))}
+$("#workspace-grid").innerHTML=order.map(key=>'<button class="workspace-card" type="button" data-workspace="'+key+'"><strong>'+escape(labels[key])+'</strong><span>'+escape(workspaces[key].description)+'</span><b>Explore workspace →</b></button>').join("");
+function route(){let hash=location.hash.slice(1);let view=hash.startsWith("dashboard")?"dashboard":hash.startsWith("account")?"account":"home";for(const id of ["home","account","dashboard"])$("#"+id).hidden=id!==view;if(view==="account"){mode=hash.includes("signup")?"signup":"signin";setMode();$("#workspace-select").value=active}else if(view==="dashboard"){let key=hash.split("/")[1];if(workspaces[key])active=key;renderDashboard()}document.title="Gabo Services · "+(view==="dashboard"?labels[active]+" dashboard":view==="account"?"Account preview":"Front end");if(hash==="workspaces")$("#workspaces").scrollIntoView();else window.scrollTo(0,0)}
+function setMode(){const signup=mode==="signup";$("#account-title").textContent=signup?"Create a new account":"Welcome back.";$("#name-field").hidden=!signup;$("#signin-tab").setAttribute("aria-selected",String(!signup));$("#signup-tab").setAttribute("aria-selected",String(signup))}
+function selectSection(value){section=value;for(const b of document.querySelectorAll("[data-section]"))b.setAttribute("aria-selected",String(b.dataset.section===section));for(const key of ["overview","activity","tasks"])$("#"+key+"-panel").hidden=key!==section}
+function renderDashboard(){const data=workspaces[active];$("#dashboard-title").textContent=data.name+" workspace";$("#dashboard-subtitle").textContent=data.description;$("#dashboard-select").value=active;$("#metrics").innerHTML=data.metrics.map(([label,num,note])=>'<article class="metric"><span>'+escape(label)+'</span><strong>'+escape(num)+'</strong><small>'+escape(note)+'</small></article>').join("");const rows=data.rows.map(([name,context,status])=>'<div class="row"><span><strong>'+escape(name)+'</strong><small>'+escape(context)+'</small></span><span class="tag">'+escape(status)+'</span></div>').join("");$("#activity-rows").innerHTML=rows;$("#activity-detail").innerHTML=rows;$("#next-step").textContent=data.next;$("#tasks-list").innerHTML=data.tasks.map((task,i)=>'<label class="row"><span><strong>'+escape(task)+'</strong><small>Sample task '+(i+1)+'</small></span><input type="checkbox" aria-label="'+escape(task)+' completed"></label>').join("");selectSection(section)}
+document.addEventListener("click",event=>{const card=event.target.closest("[data-workspace]");if(card){active=card.dataset.workspace;location.hash="account/signin";return}const open=event.target.closest("[data-open-auth]");if(open){location.hash="account/"+open.dataset.openAuth;return}const jump=event.target.closest("[data-section-jump]");if(jump){selectSection(jump.dataset.sectionJump);return}const tab=event.target.closest("[data-section]");if(tab)selectSection(tab.dataset.section);if(event.target.id==="signin-tab"||event.target.id==="signup-tab"){mode=event.target.id==="signup-tab"?"signup":"signin";setMode()}});
+$("#account-form").addEventListener("submit",event=>{event.preventDefault();active=$("#workspace-select").value;section="overview";location.hash="dashboard/"+active});
+$("#dashboard-select").addEventListener("change",event=>{active=event.target.value;section="overview";location.hash="dashboard/"+active;renderDashboard()});
+window.addEventListener("hashchange",route);route();
+})();
+</script>
+</body></html>
