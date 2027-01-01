@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=3, user-scalable=yes">
 <meta name="theme-color" content="#153f36">
-<meta name="description" content="Gabo Services front end concept for business, HR and talent workspaces.">
+<meta name="description" content="Gabo Services front end concept for small businesses and HR professionals.">
 <title>Gabo Services · Front end</title>
 <style>
 :root{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:#19382f;background:#fbf8f1;--green:#153f36;--deep:#0e3029;--gold:#d6a13c;--cream:#fbf8f1;--paper:#fffdf8;--line:#dfded4;--muted:#5d6e68}
@@ -19,31 +19,162 @@
 .section-title{font:500 clamp(32px,3.5vw,48px)/1.1 Georgia,serif;letter-spacing:-.03em;margin:10px 0 12px}.section-intro{color:var(--muted);max-width:640px;line-height:1.6}
 .workspace-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:30px}.workspace-card{border:1px solid var(--line);background:var(--paper);border-radius:16px;padding:24px;min-height:215px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;color:var(--green);box-shadow:0 8px 20px #173d350a}.workspace-card:hover,.workspace-card:focus-visible{border-color:var(--gold);transform:translateY(-2px)}.workspace-card strong{font:500 25px Georgia,serif;margin-bottom:10px}.workspace-card span{color:var(--muted);line-height:1.5}.workspace-card b{margin-top:auto;padding-top:18px;font-size:14px;color:#8e641e}
 .view[hidden],.panel[hidden],.field[hidden]{display:none!important}.view{min-height:calc(100vh - 76px)}.auth-layout{display:grid;grid-template-columns:1fr .85fr;min-height:calc(100vh - 76px)}.auth-left{padding:clamp(32px,6vw,90px);display:flex;flex-direction:column;justify-content:center}.auth-left h1{font:500 clamp(36px,4vw,56px)/1.12 Georgia,serif;margin:10px 0}.auth-left>p{color:var(--muted);line-height:1.5}.auth-card{max-width:570px;background:var(--paper);padding:clamp(20px,3vw,34px);border:1px solid var(--line);border-radius:17px;box-shadow:0 20px 55px #153f3614;margin-top:22px}.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:22px}.tabs button{min-height:50px;border-radius:9px;background:#f2ede2;border:1px solid #cfc2af;color:var(--green);font-weight:800}.tabs button[aria-selected="true"]{background:var(--green);color:white;border-color:var(--green)}.field{display:grid;gap:7px;margin-bottom:15px}.field label{font-weight:750;font-size:14px}.field input,.field select{height:48px;width:100%;border:1px solid #a9b9ad;border-radius:9px;padding:0 12px;background:white;color:#19382f}.form-note{font-size:13px;color:var(--muted);line-height:1.5}.auth-right{background:#102d30;color:#fff;display:flex;flex-direction:column;justify-content:center;padding:clamp(34px,6vw,90px);overflow:hidden;position:relative}.auth-right h2{font:500 clamp(36px,4vw,58px)/1.08 Georgia,serif;position:relative;z-index:1}.auth-right p{position:relative;z-index:1;line-height:1.6;max-width:420px}.auth-orb{position:absolute;border-radius:50%;width:min(50vw,520px);aspect-ratio:1;right:-20%;bottom:-30%;background:radial-gradient(circle at 30% 25%,#e0b065,#317b91 35%,#173e5b 65%,#092330 80%);box-shadow:0 0 65px #d6a13c66}
-.dashboard{max-width:1320px;margin:auto;padding:24px clamp(16px,3vw,40px) 70px}.dashboard-top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap}.dashboard h1{font:500 clamp(30px,3vw,44px) Georgia,serif;margin:6px 0}.dashboard-top p{color:var(--muted);margin:0}.dashboard-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.dashboard-tools select{height:42px;border:1px solid #bacac0;border-radius:9px;background:var(--paper);padding:0 10px;color:var(--green)}.dashboard-nav{display:flex;overflow-x:auto;gap:8px;border-bottom:1px solid var(--line);margin:28px 0 22px;padding-bottom:9px}.dashboard-nav button{white-space:nowrap;border:0;border-radius:9px;padding:12px 16px;background:transparent;color:var(--muted);font-weight:750}.dashboard-nav button[aria-selected="true"]{background:var(--green);color:white}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:17px}.metric,.dash-card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}.metric span{font-size:13px;color:var(--muted)}.metric strong{display:block;font:500 32px Georgia,serif;margin:8px 0 2px}.metric small{color:#577c5d}.dash-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:17px}.dash-card h2{font-size:19px;margin:0 0 16px}.row{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:15px 0}.row:first-of-type{border-top:0}.row strong{display:block;font-size:14px}.row small{display:block;color:var(--muted);margin-top:3px}.tag{border-radius:20px;background:#eaf4e8;color:#326a4e;padding:5px 9px;font-size:11px;font-weight:800;white-space:nowrap}.dash-card p{color:var(--muted);line-height:1.6}.dash-card .button{margin-top:8px}.demo-note{font-size:13px;color:var(--muted);margin:24px 0}.footer{text-align:center;padding:35px 20px;background:var(--deep);color:#d4e5da;font-size:13px}
+
+.footer{text-align:center;padding:35px 20px;background:var(--deep);color:#d4e5da;font-size:13px}
 @media(max-width:850px){.hero{grid-template-columns:1fr;min-height:0}.globe-wrap{max-width:470px;width:100%;justify-self:center}.auth-layout{grid-template-columns:1fr}.auth-right{min-height:250px}.auth-orb{width:310px;right:-70px;bottom:-220px}.workspace-grid{grid-template-columns:repeat(2,1fr)}.dash-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.site-header{height:64px}.header-actions .desktop-link{display:none}.brand{font-size:18px}.brand-mark{width:30px;height:30px}.section{padding:55px 20px}.hero{gap:30px}.globe-wrap{width:min(100%,350px)}.features-grid,.workspace-grid,.metrics{grid-template-columns:1fr}.workspace-card{min-height:165px}.auth-left{padding:32px 18px}.auth-right{padding:28px 22px}.dashboard-nav{margin-top:20px}.row{align-items:flex-start;flex-wrap:wrap}}
+@media(max-width:600px){.site-header{height:64px}.header-actions .desktop-link{display:none}.brand{font-size:18px}.brand-mark{width:30px;height:30px}.section{padding:55px 20px}.hero{gap:30px}.globe-wrap{width:min(100%,350px)}.features-grid,.workspace-grid,.metrics{grid-template-columns:1fr}.workspace-card{min-height:165px}.auth-left{padding:32px 18px}.auth-right{padding:28px 22px}.row{align-items:flex-start;flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.workspace-card{transition:none}}
 
 /* Extracted landing and navigation system */
 #platform,#audiences,#workspaces,#plans,#about{scroll-margin-top:76px}
-.desktop-nav{display:flex;gap:clamp(12px,1.5vw,25px);align-items:center}.desktop-nav a{text-decoration:none;color:#34564a;font-size:13px;font-weight:700;white-space:nowrap}.desktop-nav a:hover{text-decoration:underline}.header-cta{white-space:nowrap}.mobile-menu{display:none;position:relative}.mobile-menu summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-weight:800}.mobile-menu nav,.dashboard-mobile-menu nav{position:absolute;right:0;top:100%;z-index:20;min-width:220px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px #153f3629;border-radius:12px;padding:9px;display:grid}.mobile-menu nav a,.mobile-menu nav button,.dashboard-mobile-menu nav a,.dashboard-mobile-menu nav button{padding:12px;text-align:left;text-decoration:none;background:none;border:0;color:var(--green);font-weight:700}
+.desktop-nav{display:flex;gap:clamp(12px,1.5vw,25px);align-items:center}.desktop-nav a{text-decoration:none;color:#34564a;font-size:13px;font-weight:700;white-space:nowrap}.desktop-nav a:hover{text-decoration:underline}.header-cta{white-space:nowrap}.mobile-menu{display:none;position:relative}.mobile-menu summary{cursor:pointer;list-style:none;border:1px solid var(--line);border-radius:9px;padding:10px 13px;font-weight:800}.mobile-menu nav{position:absolute;right:0;top:100%;z-index:20;min-width:220px;background:var(--paper);border:1px solid var(--line);box-shadow:0 20px 40px #153f3629;border-radius:12px;padding:9px;display:grid}.mobile-menu nav a,.mobile-menu nav button{padding:12px;text-align:left;text-decoration:none;background:none;border:0;color:var(--green);font-weight:700}
 .hero-visual{position:relative;max-width:500px;width:100%;margin:auto}.arch-frame{height:480px;overflow:hidden;border-radius:220px 220px 24px 24px;background:#d8dfd2;box-shadow:0 22px 45px #153f362b}.arch-frame img{width:100%;height:100%;object-fit:cover;display:block}.hero-note{position:absolute;right:-12px;bottom:25px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:15px 20px;box-shadow:0 12px 28px #153f3624}.hero-note span{display:block;font-size:12px;color:var(--muted)}.hero-note strong{display:block;font:500 21px Georgia,serif}
-.principles{max-width:1210px;margin:0 auto;padding:25px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.principles strong{color:var(--green)}.principles p{font-size:13px;color:var(--muted);margin:5px 0}.stage-grid,.audience-grid,.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.stage-grid article{padding:24px 0;border-top:2px solid var(--gold)}.stage-grid article>span{font-weight:800;color:#9d7026}.stage-grid h3{font:500 26px Georgia,serif;margin:16px 0 7px}.stage-grid p,.role-grid p{color:var(--muted);line-height:1.5}.audience-band{background:#e8efe9}.audience-grid article{padding:30px;border-radius:15px;background:var(--green);color:white;min-height:270px;display:flex;flex-direction:column}.audience-grid article:nth-child(2){background:#245f78}.audience-grid article:nth-child(3){background:#9a7536}.audience-grid h3{font:500 27px Georgia,serif;margin:15px 0 6px}.audience-grid p{line-height:1.5}.audience-grid button{margin-top:auto;align-self:flex-start;padding:12px 0;border:0;background:none;color:white;text-decoration:underline;font-weight:800}.role-grid article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}.dashboard-callout{background:var(--green);color:white;border-radius:18px;padding:25px 32px;margin-top:35px;display:flex;justify-content:space-between;align-items:center;gap:20px}.dashboard-callout h3{font:500 28px Georgia,serif;margin:5px 0}.dashboard-callout p{margin:5px 0}.dashboard-callout .eyebrow{color:#e6bc6c}.roadmap{font-size:13px;color:var(--muted);margin-top:20px}.about-band{background:#173e38;color:white}.about-layout{display:flex;align-items:center;gap:45px}.about-layout .eyebrow{color:#e6bc6c}.about-layout p:last-child{line-height:1.6;max-width:700px;color:#e0eee7}.io-mark{width:95px;height:95px;border-radius:24px;background:var(--gold);color:var(--green);font:700 68px Georgia,serif;text-align:center;flex:none}.closing{text-align:center;background:#102d30;color:white;padding:75px 20px}.closing .eyebrow{color:#e6bc6c}.closing h2{font:500 clamp(30px,4vw,53px)/1.14 Georgia,serif}.dashboard-shell{display:grid;grid-template-columns:230px minmax(0,1fr);min-height:calc(100vh - 76px)}.dashboard-sidebar{background:var(--deep);color:white;padding:25px 16px;display:flex;flex-direction:column;position:sticky;top:76px;height:calc(100vh - 76px)}.sidebar-brand{font-weight:850;text-decoration:none;font-size:18px;padding:5px 10px 24px}.dashboard-sidebar p{font-size:12px;color:#c7e2d1;padding:0 10px}.dashboard-sidebar nav{display:grid;gap:5px}.dashboard-sidebar nav button,.dashboard-sidebar nav a{text-align:left;border:0;border-radius:9px;color:#e5f0e8;background:none;padding:13px 12px;font-weight:750;text-decoration:none}.dashboard-sidebar nav button[aria-selected="true"],.dashboard-sidebar nav button:hover,.dashboard-sidebar nav a:hover{background:#2b5f4e}.dashboard-sidebar small{margin-top:auto;color:#b8d5c3;padding:10px}.dashboard-mobile-menu{display:none;position:relative}.dashboard-mobile-menu summary{cursor:pointer;list-style:none;color:var(--green);font-weight:800;border:1px solid var(--line);border-radius:9px;padding:10px;margin-bottom:12px}
+.principles{max-width:1210px;margin:0 auto;padding:25px 30px;display:grid;grid-template-columns:repeat(3,1fr);gap:25px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.principles strong{color:var(--green)}.principles p{font-size:13px;color:var(--muted);margin:5px 0}.stage-grid,.audience-grid,.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}.stage-grid article{padding:24px 0;border-top:2px solid var(--gold)}.stage-grid article>span{font-weight:800;color:#9d7026}.stage-grid h3{font:500 26px Georgia,serif;margin:16px 0 7px}.stage-grid p,.role-grid p{color:var(--muted);line-height:1.5}.audience-band{background:#e8efe9}.audience-grid article{padding:30px;border-radius:15px;background:var(--green);color:white;min-height:270px;display:flex;flex-direction:column}.audience-grid article:nth-child(2){background:#245f78}.audience-grid article:nth-child(3){background:#9a7536}.audience-grid h3{font:500 27px Georgia,serif;margin:15px 0 6px}.audience-grid p{line-height:1.5}.audience-grid button{margin-top:auto;align-self:flex-start;padding:12px 0;border:0;background:none;color:white;text-decoration:underline;font-weight:800}.role-grid article{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:22px}.dashboard-callout{background:var(--green);color:white;border-radius:18px;padding:25px 32px;margin-top:35px;display:flex;justify-content:space-between;align-items:center;gap:20px}.dashboard-callout h3{font:500 28px Georgia,serif;margin:5px 0}.dashboard-callout p{margin:5px 0}.dashboard-callout .eyebrow{color:#e6bc6c}.roadmap{font-size:13px;color:var(--muted);margin-top:20px}.about-band{background:#173e38;color:white}.about-layout{display:flex;align-items:center;gap:45px}.about-layout .eyebrow{color:#e6bc6c}.about-layout p:last-child{line-height:1.6;max-width:700px;color:#e0eee7}.io-mark{width:95px;height:95px;border-radius:24px;background:var(--gold);color:var(--green);font:700 68px Georgia,serif;text-align:center;flex:none}.closing{text-align:center;background:#102d30;color:white;padding:75px 20px}.closing .eyebrow{color:#e6bc6c}.closing h2{font:500 clamp(30px,4vw,53px)/1.14 Georgia,serif}
 @media(max-width:1100px){.desktop-nav{gap:9px}.desktop-nav a{font-size:12px}.header-cta{display:none}}
-@media(max-width:850px){.desktop-nav{display:none}.mobile-menu{display:block}.dashboard-shell{grid-template-columns:1fr}.dashboard-sidebar{display:none}.dashboard-mobile-menu{display:block}.principles,.stage-grid,.audience-grid,.role-grid{grid-template-columns:1fr}.principles{padding-inline:20px;gap:15px}.audience-grid article{min-height:210px}.dashboard-callout{align-items:flex-start;flex-direction:column}.hero-visual{max-width:460px}}
+@media(max-width:850px){.desktop-nav{display:none}.mobile-menu{display:block}.principles,.stage-grid,.audience-grid,.role-grid{grid-template-columns:1fr}.principles{padding-inline:20px;gap:15px}.audience-grid article{min-height:210px}.dashboard-callout{align-items:flex-start;flex-direction:column}.hero-visual{max-width:460px}}
 @media(max-width:600px){.arch-frame{height:340px}.hero-note{right:0;bottom:12px}.about-layout{flex-direction:column;align-items:flex-start}.site-header{gap:8px}.header-actions .button{padding-inline:9px;font-size:12px}}
 
-/* Premium Plans: five portrait cards across a desktop screen. */
+/* Employer previews */
 #plans{padding-top:clamp(24px,4vw,46px);padding-bottom:clamp(28px,4vw,48px)}
-#plans .workspace-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:13px;margin-top:24px}
-#plans .workspace-card{min-width:0;min-height:315px;padding:22px 17px}
+#plans .workspace-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:24px}
+#plans .workspace-card{min-width:0;min-height:225px;padding:22px 17px}
 #plans .workspace-card strong{font-size:clamp(19px,1.8vw,23px);line-height:1.18}
 #plans .workspace-card span{font-size:13px}
 #plans .workspace-card b{font-size:12px}
 @media(max-width:999px){#plans .workspace-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){#plans .workspace-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#plans .workspace-grid{grid-template-columns:1fr}}
 @media(max-width:460px){#plans .workspace-grid{grid-template-columns:1fr}#plans .workspace-card{min-height:185px}}
+
+html{scrollbar-gutter:stable}
+body.preview>.site-header,body.preview>.footer,[hidden]{display:none!important}
+html:has(body.preview){scroll-behavior:auto;scroll-padding-top:155px}
+body.preview{background:#f5f1e8}
+body.preview.dark{background:#111b17}
+body:has(dialog[open]){overflow:hidden}
+#dashboard{
+ --bg:#f5f1e8;--ink:#173e35;--muted:#52645c;--line:#d8d2c5;--paper:#fffdf8;--sage:#e5efe4;--rail:#eee9dc;
+ --accent:#126442;--blue:#23647b;--pad:clamp(15px,3.5vw,56px);--gap:clamp(15px,1.8vw,26px);
+ color:var(--ink);font:1rem/1.5 Arial,Helvetica,sans-serif;min-height:100dvh;overflow-wrap:anywhere
+}
+.dark #dashboard{color-scheme:dark;--bg:#111b17;--paper:#1e2b25;--rail:#17231d;--ink:#f6f3e9;--muted:#d1ddd3;--line:#63776b;--sage:#29483d;--blue:#b3e1ea;--accent:#a9e4bd}
+#dashboard :where(h1,h2,h3,p){margin:0}
+#dashboard :where(h1,h2,h3,.wordmark){font-family:Georgia,serif;line-height:1.15;letter-spacing:-.025em}
+#dashboard h1{font-size:clamp(2.1rem,3.8vw,3.65rem);margin:9px 0;letter-spacing:-.04em}
+#dashboard h2,.wordmark{font-size:clamp(1.45rem,2.2vw,2rem);font-weight:bold}
+#dashboard :where(p,small,.fine){color:var(--muted)}
+#dashboard small{display:block;font-size:.865rem}
+#dashboard a{text-decoration:none}
+#dashboard :where(a,button,select,summary){touch-action:manipulation;cursor:pointer}
+#dashboard :where(button,select,.exit){color:inherit;border:1px solid var(--line);border-radius:9px;background:var(--paper);min-height:44px;padding:8px 13px;font-size:.93rem;max-width:100%;min-width:0}
+#dashboard :where(a,button,summary,select):hover{background-color:var(--sage)}
+#dashboard :focus-visible{outline:3px solid #c48b21;outline-offset:2px}
+#dashboard svg{width:21px;height:21px;flex:none;vertical-align:middle;stroke:currentColor;stroke-width:1.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.frame{width:min(100%,1500px);margin-inline:auto;padding-inline:var(--pad)}
+.toolbar{background:var(--bg);border-bottom:1px solid var(--ink);position:sticky;top:0;z-index:4}
+.tools,.between,.fine,.tools button,.exit,.measure,.info,.controls{display:flex;align-items:center;gap:12px}
+.tools{min-height:72px;padding-block:12px}
+.tools button,.exit{justify-content:center;gap:7px}
+.wordmark{margin-right:auto}
+#dashboard .round{border-radius:50%;background:#123b31;color:#fffdf8;width:44px;padding:0;flex:none;border:2px solid #fffdf8;box-shadow:0 2px 9px #08291e35}
+.dark #dashboard .round{background:#e7d6ab;color:#11231e;border-color:#11231e}
+.intro{padding:clamp(22px,2.45vw,38px) 0;min-height:clamp(164px,13vw,192px)}
+#context{font-weight:bold;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-size:.78rem}
+#subtitle{font-size:clamp(1rem,1.35vw,1.18rem)}
+#quick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--sage);border-radius:12px;padding:4px;position:sticky;top:73px;z-index:2;border:1px solid var(--line);margin-bottom:var(--gap)}
+#quick a,#side a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px;border-radius:8px;font-weight:600;font-size:.94rem;text-align:center}
+#quick a{position:relative}
+#quick a+a:before{content:"";position:absolute;left:0;top:24%;height:52%;border-left:1px solid color-mix(in srgb,var(--ink) 16%,transparent)}
+#quick a[aria-current]{color:var(--accent)}
+#quick a[aria-current]:after{content:"";position:absolute;bottom:0;left:15%;width:70%;height:3px;background:currentColor}
+#quick a:hover,#side a:hover,#side a[aria-current]{background:var(--paper)}
+#panels,.split{display:grid;gap:var(--gap);grid-template-columns:minmax(0,1fr)}
+.split{grid-template-columns:minmax(0,1.8fr) minmax(0,1fr)}
+.box{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:clamp(16px,1.9vw,28px);min-width:0;box-shadow:0 8px 24px #143e3505}
+.between,.fine{justify-content:space-between;flex-wrap:wrap}
+.box>.between,.box>h2{margin-bottom:10px}
+.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:20px 0}
+.measure{padding:3px clamp(15px,4.5vw,72px);gap:clamp(13px,2vw,30px);font:bold clamp(1.08rem,1.45vw,1.35rem)/1.2 Georgia,serif}
+.measure+.measure{border-left:1px solid var(--line)}
+.measure b{display:block;font:700 clamp(2rem,3vw,3.2rem)/1.1 Georgia,serif;margin-top:5px}
+#dashboard .measure svg{width:38px;height:38px}
+#dashboard .link{border:0;background:transparent;padding:5px 0;color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-align:left;display:inline-flex;align-items:center;min-height:44px;font-size:1rem}
+.entry+.entry,.todo+.todo,.info+.info{border-top:1px solid var(--line)}
+.entry summary{display:grid;align-items:center;grid-template-columns:42px minmax(0,1fr) auto 21px;gap:13px;padding:11px 3px;list-style:none}
+.entry summary::-webkit-details-marker{display:none}
+.entry[open] summary svg{transform:rotate(90deg)}
+.initial{display:grid;place-items:center;border-radius:50%;width:42px;height:42px;font-size:.91rem;font-weight:600}
+.entry strong,.info strong{font:700 1.14rem/1.3 Georgia,serif}
+.tag{font-size:.81rem;font-weight:600;line-height:1.3;border-radius:28px;padding:6px 13px;text-align:center;max-width:13rem}
+.t0{background:#e2f2dc;color:#154c32}.t1{background:#deeff4;color:#154554}.t2{background:#fbe4e3;color:#703737}.t3{background:#e2eadd;color:#264a30}.t4{background:#eee5f4;color:#513568}.t5{background:#fcf0d5;color:#694618}
+.todo,.info{padding:17px 3px;min-height:66px}
+.todo{display:flex;gap:13px;align-items:center;cursor:pointer}
+.todo input{accent-color:var(--accent);width:20px;height:20px;flex:none;margin:0}
+.todo input:checked+span{text-decoration:line-through;color:var(--muted)}
+.detail{padding:14px;background:var(--bg);border-radius:12px;margin-bottom:14px}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;list-style:none;padding:0;margin:0 0 16px}
+.track li{border-top:4px solid var(--line);padding-top:6px;color:var(--muted);font-size:.8rem;text-align:center}
+.track .done{color:var(--accent);border-color:currentColor;font-weight:700}
+#dashboard .action{background:#174438;color:white;border:1px solid #648b79;font-weight:600}
+.controls{flex-wrap:wrap;margin-top:12px}
+.fine{border-top:1px solid var(--line);margin:var(--gap) 0 0;padding:10px 0 28px;font-size:.88rem}
+#drawer{position:fixed;inset:0 auto 0 0;margin:0;width:min(330px,92vw);height:100dvh;max-width:100%;max-height:100dvh;background:var(--rail);color:inherit;padding:0;border:none;overflow:auto;overscroll-behavior:contain;transform:translateX(-100%);transition:transform .22s ease,display .22s allow-discrete,overlay .22s allow-discrete}
+#drawer[open]{transform:translateX(0)}
+@starting-style{#drawer[open]{transform:translateX(-100%)}}
+#drawer::backdrop{background:#08291e66}
+.rail{min-height:100%;display:flex;flex-direction:column;gap:22px;padding:18px}
+#side{display:grid;gap:6px;margin-bottom:auto}
+#side a{justify-content:flex-start;gap:12px;padding:12px}
+@media(max-width:1040px){
+ .tools{gap:8px}.measure{padding-inline:20px}.split{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+ .entry summary{gap:9px}.tag{max-width:9rem}
+ .desktop-nav,.site-header .header-cta{display:none}.mobile-menu{display:block}.site-header .header-actions{margin-left:auto}
+}
+@media(max-width:900px){
+ .split{grid-template-columns:minmax(0,1fr)}.measure{padding-inline:14px}#dashboard .measure svg{width:28px;height:28px}
+ #quick a{font-size:.87rem}.intro{min-height:154px}
+}
+@media(max-width:760px){
+ .tools{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;padding-block:8px}
+ .wordmark{grid-column:2/4;font-size:1.37rem}.tools .exit{grid-column:4;grid-row:1}
+ #role{grid-column:1/3;width:100%}
+ .toolbar{position:static}#quick{top:0}html:has(body.preview){scroll-padding-top:114px}
+ .measure{font-size:1rem;display:block;text-align:center}#dashboard .measure svg{display:none}
+ #dashboard .tools :is(button,a.exit,select){padding-inline:8px;font-size:.85rem}
+ .intro{min-height:166px}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:13px}
+}
+@media(max-width:600px){
+ .site-header .header-actions{display:none}.site-header .brand{margin-right:auto}
+ .auth-layout,.hero{grid-template-columns:minmax(0,1fr)}.auth-left,.auth-card,.field,.auth-right{min-width:0}.auth-card{padding:15px}.auth-left{padding-inline:15px}
+ .summary{padding:12px 0}.measure{font:600 .8rem/1.3 Arial,sans-serif;padding:2px 5px;display:flex;justify-content:center;gap:0}
+ .measure span{display:flex;flex-direction:column-reverse;align-self:stretch}.measure b{margin:0 0 4px;font-size:1.85rem}
+ #quick{display:flex;flex-wrap:wrap}#quick a{flex:1 0 30%;font-size:.84rem}#quick a:nth-child(4):before{display:none}
+ .entry summary{grid-template-columns:36px minmax(0,1fr) 18px;gap:6px 10px;padding-block:14px}
+ .entry .tag{grid-column:2;justify-self:start;max-width:100%;font-size:.76rem;padding:4px 9px}
+ .entry summary svg{grid-column:3;grid-row:1/3}.initial{width:36px;height:36px;font-size:.8rem}
+ .entry strong{font-size:1.06rem}.fine{gap:0}.intro{min-height:180px}
+ #dashboard .tools select{font-size:1rem}
+}
+@media(max-width:350px){
+ .tools{grid-template-columns:44px minmax(0,1fr) auto}.wordmark{grid-column:2}.tools .exit{grid-column:3}
+ #role{grid-column:1/3}#lang{grid-column:3;grid-row:2}#theme{grid-column:1/-1}
+ .tools .exit{max-width:92px;text-align:center}.wordmark{font-size:1.15rem}
+ #dashboard .tools #theme{min-height:44px}
+ .summary{grid-template-columns:1fr;padding:4px 15px}.measure{padding:8px 0}.measure+.measure{border:0;border-top:1px solid var(--line)}
+ .measure span{width:100%;flex-direction:row;align-items:center;justify-content:space-between;font-size:.95rem}.measure b{font-size:1.5rem;margin:0}
+ .hero h1{font-size:clamp(32px,10vw,40px)}.section,.principles{padding-inline:15px}
+}
+@media(max-height:510px){.toolbar,#quick,.site-header{position:static}html:has(body.preview){scroll-padding-top:10px}}
+@media(prefers-reduced-motion:reduce){#drawer{transition:none}}
+
+#dashboard #heading:focus{outline:none}
+#dashboard input[type=datetime-local]{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:9px;max-width:100%;min-width:0;min-height:44px;padding:6px}
+@media(max-width:600px){
+ .intro{min-height:0;padding-block:21px}#subtitle{min-height:3em}
+ #dashboard .tools select{font-size:1rem}.wordmark{font-size:1.18rem}
+ #dashboard .tools :is(button,a.exit){font-size:.81rem}
+}
+@media(max-width:410px){.tools{gap:6px}.wordmark{font-size:1.1rem}.tools .exit{max-width:108px;text-align:center}.measure{font-size:.77rem}}
+</style>
 </style>
 </head>
 <body>
@@ -54,41 +185,274 @@
 </header>
 <main id="main">
 <div id="home" class="view">
-<section class="section hero"><div><p class="eyebrow">Recruitment · Onboarding · Workforce support</p><h1>Human opportunity,<br><em>clearly connected.</em></h1><p class="lead">Gabo Services is a resource-driven HR platform connecting professionals, growing businesses, and talent.</p><div class="hero-actions"><a class="button gold" href="#platform">Explore the platform <span aria-hidden="true">→</span></a><button class="button secondary" type="button" data-open-auth="signup">Create account preview</button></div></div>
+<section class="section hero"><div><p class="eyebrow">Recruitment · Onboarding · Workforce support</p><h1>Human opportunity,<br><em>clearly connected.</em></h1><p class="lead">Gabo Services is a resource-driven HR platform connecting HR professionals and growing businesses.</p><div class="hero-actions"><a class="button gold" href="#platform">Explore the platform <span aria-hidden="true">→</span></a><button class="button secondary" type="button" data-open-auth="signup">Create account preview</button></div></div>
 <div class="hero-visual"><div class="arch-frame"><img src="purge/exec-professionals-meeting.png" alt="HR professionals collaborating in a welcoming workspace"></div><div class="hero-note"><span>People first</span><strong>Better together.</strong></div></div></section>
 <section class="principles" aria-label="Platform principles"><article><strong>◇ Tenant-aware</strong><p>Clear organizational boundaries.</p></article><article><strong>◎ Role-focused</strong><p>Relevant work for each participant.</p></article><article><strong>✦ Human accountable</strong><p>Technology supports professional judgment.</p></article></section>
-<section class="section" id="platform"><p class="eyebrow">One coordinated platform</p><h2 class="section-title">A clearer path from recruitment to readiness.</h2><div class="stage-grid"><article><span>01</span><h3>Recruit</h3><p>Organize roles, talent, interviews, and decisions in one clear workflow.</p></article><article><span>02</span><h3>Onboard</h3><p>Guide people and teams through defined next steps and responsibilities.</p></article><article><span>03</span><h3>Support</h3><p>Keep workforce activity visible, focused, and accountable.</p></article></div></section>
-<section class="audience-band" id="audiences"><div class="section"><p class="eyebrow">Designed for people and growing teams</p><h2 class="section-title">Three focused experiences.</h2><div class="audience-grid"><article><span>For professionals</span><h3>Independent HR</h3><p>Practical tools for recruiters, HR professionals, and consultants.</p><button type="button" data-workspace="independentHR">See the workspace →</button></article><article><span>For organizations</span><h3>Growing SMBs</h3><p>A simpler way to coordinate hiring, onboarding, and authorized staff.</p><button type="button" data-workspace="smb">See the workspace →</button></article><article><span>For individuals</span><h3>Talent</h3><p>A respectful journey with clear opportunities, progress, and next steps.</p><button type="button" data-workspace="consumer">See the workspace →</button></article></div></div></section>
-<section class="section" id="workspaces"><p class="eyebrow">Role-based workspaces</p><h2 class="section-title">The right view for the work at hand.</h2><p class="section-intro">Each workspace presents relevant information while respecting role and tenant boundaries.</p><div class="role-grid"><article><strong>✓ SMB</strong><p>Roles, candidates, onboarding, and team access.</p></article><article><strong>✓ Staff</strong><p>Assigned work within approved responsibilities.</p></article><article><strong>✓ Applicant / Talent</strong><p>Profile, opportunities, progress, and onboarding.</p></article></div><div class="dashboard-callout"><div><p class="eyebrow">Interactive sample</p><h3>Explore every dashboard.</h3><p>Explore the five workspace previews with sample data.</p></div><a class="button gold" href="#plans">Open dashboards →</a></div></section><section class="section" id="plans"><p class="eyebrow">Premium plans</p><h2 class="section-title">Start simply. Grow with purpose.</h2><div class="workspace-grid" id="workspace-grid"></div><p class="roadmap">Future roadmap: Recruitment Agency, HR Business, and Enterprise.</p></section>
-<section class="about-band" id="about"><div class="section about-layout"><div class="io-mark">g</div><div><p class="eyebrow">Gabo IO</p><h2 class="section-title">Helpful guidance. Human decisions.</h2><p>Gabo IO is designed to help users navigate the platform and find the right next step. Authorized people remain accountable for employment decisions.</p></div></div></section><section class="closing"><p class="eyebrow">Gabo Services</p><h2>Professional for leadership.<br>Friendly for people.</h2><a class="button gold" href="#top">Review from the beginning →</a></section></div>
-<div id="account" class="view" hidden><div class="auth-layout"><section class="auth-left" aria-labelledby="account-title"><p class="eyebrow">Gabo Services</p><h1 id="account-title">Welcome back.</h1><p>Explore the account flow and dashboard layout with sample information.</p><div class="auth-card"><div class="tabs" role="tablist" aria-label="Account access"><button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button></div><form id="account-form"><div class="field" id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" value="Jordan Taylor" readonly></div><div class="field"><label for="workspace-select">Workspace</label><select id="workspace-select" required></select></div><div class="field"><label for="email">Sample email address</label><input id="email" type="email" value="jordan@example.com" readonly></div><div class="field"><label for="password">Sample password</label><input id="password" type="password" value="preview-only" readonly></div><button class="button gold" type="submit" style="width:100%">View dashboard <span aria-hidden="true">→</span></button><p class="form-note">Front end preview only. This form does not create an account or sign you in.</p></form></div><p><a href="#home">← Back to home</a></p></section><aside class="auth-right"><div class="auth-orb" aria-hidden="true"></div><h2>Your business.<br>Connected.</h2><p>Connecting businesses, professionals and talent around the world.</p></aside></div></div>
-<div id="dashboard" class="view" hidden><div class="dashboard-shell"><aside class="dashboard-sidebar" aria-label="Workspace navigation"><a class="sidebar-brand" href="#home">Gabo Services</a><p id="sidebar-workspace">Workspace</p><nav aria-label="Vertical dashboard menu"><button type="button" data-section="overview" aria-selected="true">Overview</button><button type="button" data-section="activity" aria-selected="false">Activity</button><button type="button" data-section="tasks" aria-selected="false">Tasks</button><a href="#home">Exit preview</a></nav><small>Interactive preview · Sample data</small></aside><div class="dashboard"><details class="dashboard-mobile-menu"><summary>☰ Workspace menu</summary><nav aria-label="Mobile dashboard menu"><button type="button" data-section="overview">Overview</button><button type="button" data-section="activity">Activity</button><button type="button" data-section="tasks">Tasks</button><a href="#home">Exit preview</a></nav></details><div class="dashboard-top"><div><p class="eyebrow">Gabo Services · Workspace preview</p><h1 id="dashboard-title">Your workspace</h1><p id="dashboard-subtitle"></p></div><div class="dashboard-tools"><label for="dashboard-select">View</label><select id="dashboard-select" aria-label="Choose dashboard"></select><a class="button secondary small" href="#home">Exit preview</a></div></div><div class="dashboard-nav" role="tablist" aria-label="Dashboard sections"><button type="button" role="tab" data-section="overview" aria-selected="true">Overview</button><button type="button" role="tab" data-section="activity" aria-selected="false">Activity</button><button type="button" role="tab" data-section="tasks" aria-selected="false">Tasks</button></div><div class="panel" id="overview-panel"><div class="metrics" id="metrics"></div><div class="dash-grid"><section class="dash-card"><h2 id="list-heading">Recent activity</h2><div id="activity-rows"></div></section><section class="dash-card"><h2>Next step</h2><p id="next-step"></p><button class="button secondary small" type="button" data-section-jump="tasks">View tasks →</button></section></div></div><div class="panel" id="activity-panel" hidden><section class="dash-card"><h2>Activity</h2><div id="activity-detail"></div></section></div><div class="panel" id="tasks-panel" hidden><section class="dash-card"><h2>Tasks</h2><div id="tasks-list"></div></section></div><p class="demo-note">Sample data only. Actions here change this local preview; no customer record is created.</p></div></div></div>
+<section class="section" id="platform"><p class="eyebrow">One coordinated platform</p><h2 class="section-title">A clearer path from recruitment to readiness.</h2><div class="stage-grid"><article><span>01</span><h3>Recruit</h3><p>Organize roles, candidates, interviews, and decisions in one clear workflow.</p></article><article><span>02</span><h3>Onboard</h3><p>Guide people and teams through defined next steps and responsibilities.</p></article><article><span>03</span><h3>Support</h3><p>Keep workforce activity visible, focused, and accountable.</p></article></div></section>
+<section class="audience-band" id="audiences"><div class="section"><p class="eyebrow">Designed for people and growing teams</p><h2 class="section-title">Three focused experiences.</h2><div class="audience-grid"><article><span>For professionals</span><h3>Independent HR</h3><p>Practical tools for recruiters, HR professionals, and consultants.</p><button type="button" data-workspace="independentHR">See the workspace →</button></article><article><span>For organizations</span><h3>Growing SMBs</h3><p>A simpler way to coordinate hiring, onboarding, and authorized staff.</p><button type="button" data-workspace="smb">See the workspace →</button></article><article><span>For internal teams</span><h3>HR Professional</h3><p>Coordinate recruitment, onboarding and people operations.</p><button type="button" data-workspace="hrpro">See the workspace →</button></article></div></div></section>
+<section class="section" id="workspaces"><p class="eyebrow">Role-based workspaces</p><h2 class="section-title">The right view for the work at hand.</h2><p class="section-intro">Each workspace presents relevant information while respecting role and tenant boundaries.</p><div class="role-grid"><article><strong>✓ SMB</strong><p>Roles, candidates, onboarding, and team access.</p></article><article><strong>✓ Staff</strong><p>Assigned work within approved responsibilities.</p></article><article><strong>✓ Manager</strong><p>Assign applications, approve selections and start onboarding.</p></article></div><div class="dashboard-callout"><div><p class="eyebrow">Interactive sample</p><h3>Explore every dashboard.</h3><p>Try the Owner, Manager and Staff views or explore our HR workspaces.</p></div><a class="button gold" href="#plans">Open dashboards →</a></div></section><section class="section" id="plans"><p class="eyebrow">Premium plans</p><h2 class="section-title">Start simply. Grow with purpose.</h2><div class="workspace-grid" id="workspace-grid"></div><p class="roadmap">Future roadmap: Recruitment Agency, HR Business, and Enterprise.</p></section>
+<section class="about-band" id="about"><div class="section about-layout"><div class="io-mark">g</div><div><p class="eyebrow">Gabo IO</p><h2 class="section-title">Helpful guidance. Human decisions.</h2><p>Gabo IO is designed to help users navigate the platform and find the right next step. Authorized people remain accountable for employment decisions.</p></div></div></section><section class="closing"><p class="eyebrow">Gabo Services</p><h2>Professional for leadership.<br>Friendly for people.</h2><a class="button gold" href="#home">Review from the beginning →</a></section></div>
+<div id="account" class="view" hidden><div class="auth-layout"><section class="auth-left" aria-labelledby="account-title"><p class="eyebrow">Gabo Services</p><h1 id="account-title">Welcome back.</h1><p>Explore the account flow and dashboard layout with sample information.</p><div class="auth-card"><div class="tabs" role="tablist" aria-label="Account access"><button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button></div><form id="account-form"><div class="field" id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" value="Jordan Taylor" readonly></div><div class="field"><label for="workspace-select">Workspace</label><select id="workspace-select" required></select></div><div class="field"><label for="email">Sample email address</label><input id="email" type="email" value="jordan@example.com" readonly></div><div class="field"><label for="password">Sample password</label><input id="password" type="password" value="preview-only" readonly></div><button class="button gold" type="submit" style="width:100%">View dashboard <span aria-hidden="true">→</span></button><p class="form-note">Front end preview only. This form does not create an account or sign you in.</p></form></div><p><a href="#home">← Back to home</a></p></section><aside class="auth-right"><div class="auth-orb" aria-hidden="true"></div><h2>Your business.<br>Connected.</h2><p>Connecting businesses and HR professionals around the world.</p></aside></div></div>
+<div id="dashboard" hidden>
+<header class="toolbar"><div class="frame tools">
+<button id="menu" class="round" aria-controls="drawer" aria-expanded="false"></button>
+<a href="#plans" class="wordmark">Gabo Services</a>
+<select id="role"></select>
+<button id="lang"></button><button id="theme"></button><a href="#plans" class="exit"></a>
+</div></header>
+<dialog id="drawer" aria-labelledby="menu-heading">
+<div class="rail"><div class="between"><h2 id="menu-heading"></h2><button id="close-menu" class="round"></button></div>
+<nav id="side"></nav><a href="#plans" class="exit"></a></div></dialog>
+<div class="frame content">
+<div class="intro"><div id="context"></div><h1 tabindex="-1" id="heading"></h1><p id="subtitle"></p></div>
+<nav id="quick"></nav><div id="panels"></div>
+<footer class="fine"><span id="notice"></span><button id="reset" class="link"></button></footer>
+</div></div>
 </main><footer class="footer">Gabo Services · Human opportunity, clearly connected.</footer>
 <script>
 (()=>{
 "use strict";
-const workspaces={
-consumer:{name:"Talent",description:"Profile, opportunities and career progress.",metrics:[["Applications","3","2 in review"],["Interviews","1","Upcoming"],["Profile","85%","Ready to share"]],rows:[["Operations Coordinator","Casa Verde Market","Interview"],["Customer Support Specialist","Norte Studio","Review"],["Virtual Assistant","Sol & Mar","Received"]],next:"Review your interview details and keep your professional profile up to date.",tasks:["Review interview details","Update professional summary","Check application progress"]},
-smb:{name:"Growing SMBs",description:"Hiring, team activity and approvals.",metrics:[["Open roles","8","4 interviewing"],["Candidates","21","Across open roles"],["Approvals","2","Need review"]],rows:[["Warehouse associate","34 applicants","Interview"],["Office coordinator","12 applicants","Review"],["Customer support","8 applicants","Received"]],next:"Review your open roles and confirm the next interview steps.",tasks:["Review shortlisted candidates","Confirm interview schedule","Prepare onboarding checklist"]},
-freelance:{name:"Freelancers",description:"A focused workspace for independent recruiting.",metrics:[["Active clients","2","Current"],["Vacancies","5","Open"],["Candidates","73","In pipeline"]],rows:[["Operations coordinator","Casa Verde Market","Review"],["Support specialist","Norte Studio","Interview"],["Assistant","Sol & Mar","Received"]],next:"Follow up with clients on your active placements.",tasks:["Review client brief","Schedule candidate call","Update placement notes"]},
-independentHR:{name:"Independent HR",description:"Multiple client workspaces in one clear view.",metrics:[["Clients","6","Separate workspaces"],["Open roles","9","3 priority"],["Candidates","64","18 shortlisted"]],rows:[["Retail operations","Client workspace A","Review"],["People coordinator","Client workspace B","Interview"],["Support team","Client workspace C","Received"]],next:"Review approvals across your client workspaces.",tasks:["Check pending approvals","Review interview slate","Update client notes"]},
-hrpro:{name:"HR Professional",description:"Recruitment and people operations.",metrics:[["Open roles","12","4 priority"],["Candidates","86","24 shortlisted"],["New starters","7","This month"]],rows:[["Recruiting plan","People team","Review"],["New starter cohort","Onboarding","In progress"],["Policy update","Operations","Received"]],next:"Coordinate the next onboarding and recruiting priorities.",tasks:["Prepare new starter plan","Review candidate shortlist","Confirm policy update"]}
-};
-const order=["freelance","independentHR","hrpro","smb","consumer"];
-const labels={freelance:"Freelancers",independentHR:"Independent HR",hrpro:"HR Professional",smb:"Growing SMBs",consumer:"Talent"};
 const $=s=>document.querySelector(s);
-let active="consumer",mode="signin",section="overview";
-function escape(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-for(const key of order){const opt=document.createElement("option");opt.value=key;opt.textContent=labels[key];$("#workspace-select").append(opt);$("#dashboard-select").append(opt.cloneNode(true))}
-$("#workspace-grid").innerHTML=order.map(key=>'<button class="workspace-card" type="button" data-workspace="'+key+'"><strong>'+escape(labels[key])+'</strong><span>'+escape(workspaces[key].description)+'</span><b>Explore workspace →</b></button>').join("");
-function route(){let hash=location.hash.slice(1);let view=hash.startsWith("dashboard")?"dashboard":hash.startsWith("account")?"account":"home";for(const id of ["home","account","dashboard"])$("#"+id).hidden=id!==view;if(view==="account"){mode=hash.includes("signup")?"signup":"signin";setMode();$("#workspace-select").value=active}else if(view==="dashboard"){let key=hash.split("/")[1];if(workspaces[key])active=key;renderDashboard()}document.title="Gabo Services · "+(view==="dashboard"?labels[active]+" dashboard":view==="account"?"Account preview":"Front end");if(["platform","audiences","workspaces","plans","about"].includes(hash))document.getElementById(hash).scrollIntoView();else window.scrollTo(0,0)}
-function setMode(){const signup=mode==="signup";$("#account-title").textContent=signup?"Create a new account":"Welcome back.";$("#name-field").hidden=!signup;$("#signin-tab").setAttribute("aria-selected",String(!signup));$("#signup-tab").setAttribute("aria-selected",String(signup))}
-function selectSection(value){section=value;for(const b of document.querySelectorAll("[data-section]"))b.setAttribute("aria-selected",String(b.dataset.section===section));for(const key of ["overview","activity","tasks"])$("#"+key+"-panel").hidden=key!==section}
-function renderDashboard(){const data=workspaces[active];$("#dashboard-title").textContent=data.name+" workspace";$("#sidebar-workspace").textContent=data.name+" workspace";$("#dashboard-subtitle").textContent=data.description;$("#dashboard-select").value=active;$("#metrics").innerHTML=data.metrics.map(([label,num,note])=>'<article class="metric"><span>'+escape(label)+'</span><strong>'+escape(num)+'</strong><small>'+escape(note)+'</small></article>').join("");const rows=data.rows.map(([name,context,status])=>'<div class="row"><span><strong>'+escape(name)+'</strong><small>'+escape(context)+'</small></span><span class="tag">'+escape(status)+'</span></div>').join("");$("#activity-rows").innerHTML=rows;$("#activity-detail").innerHTML=rows;$("#next-step").textContent=data.next;$("#tasks-list").innerHTML=data.tasks.map((task,i)=>'<label class="row"><span><strong>'+escape(task)+'</strong><small>Sample task '+(i+1)+'</small></span><input type="checkbox" aria-label="'+escape(task)+' completed"></label>').join("");selectSection(section)}
-document.addEventListener("click",event=>{if(event.target.closest(".mobile-menu nav"))$(".mobile-menu").open=false;const card=event.target.closest("[data-workspace]");if(card){active=card.dataset.workspace;location.hash="account/signin";return}const open=event.target.closest("[data-open-auth]");if(open){location.hash="account/"+open.dataset.openAuth;return}const jump=event.target.closest("[data-section-jump]");if(jump){selectSection(jump.dataset.sectionJump);return}const tab=event.target.closest("[data-section]");if(tab)selectSection(tab.dataset.section);if(event.target.id==="signin-tab"||event.target.id==="signup-tab"){mode=event.target.id==="signup-tab"?"signup":"signin";setMode()}});
-$("#account-form").addEventListener("submit",event=>{event.preventDefault();active=$("#workspace-select").value;section="overview";location.hash="dashboard/"+active});
-$("#dashboard-select").addEventListener("change",event=>{active=event.target.value;section="overview";location.hash="dashboard/"+active;renderDashboard()});
-window.addEventListener("hashchange",route);route();
+const roles=['smb','manager','staff','independentHR','hrpro'];
+const names=['SMB Owner|Propietario PYME','SMB Manager|Gerente PYME','SMB Staff|Personal PYME','Independent HR|RR. HH. independiente','HR Professional|Profesional de RR. HH.'];
+const descriptions=[
+ 'Track applications and give final hiring approval.|Supervisa las solicitudes y da la aprobación final.',
+ 'Assign applications, approve selections and start onboarding.|Asigna solicitudes, aprueba selecciones e inicia la incorporación.',
+ 'Review assigned applications and request selection.|Revisa las solicitudes asignadas y solicita la selección.',
+ 'Manage client vacancies, interviews and placements.|Gestiona vacantes, entrevistas y colocaciones por cliente.',
+ 'Coordinate recruitment, onboarding and people operations.|Coordina la selección, la incorporación y los procesos de personal.'
+];
+const jobs=['Customer Support Associate|Atención al cliente','Operations Assistant|Asistente de operaciones','Administrative Coordinator|Coordinación administrativa','Sales Representative|Representante de ventas','Marketing Assistant|Asistente de marketing','Retail Supervisor|Supervisión de tienda'];
+const clients=['Casa Verde Market','Norte Studio','Sol & Mar'];
+const stages=['Received|Recibida','Review|Revisión','Shortlist|Preselección','Interview|Entrevista','Selection|Selección','Onboarding|Incorporación'];
+const states=['Received|Recibida','In review|En revisión','Shortlisted|Preselección','Interview|Entrevista','Manager review|Revisión gerencial','Awaiting approval|Aprobación pendiente','Selected|Seleccionada','Onboarding|Incorporación'];
+const tabs=['Overview|Resumen','Applications|Solicitudes','Team|Equipo','Activity|Actividad','Tasks|Tareas'];
+const todos=[
+ ['Check pending approvals|Consultar aprobaciones pendientes','Review team access|Revisar accesos del equipo','Confirm open positions|Confirmar vacantes'],
+ ['Check staff assignments|Verificar asignaciones','Review selection requests|Revisar solicitudes de selección','Prepare onboarding checklist|Preparar la incorporación'],
+ ['Review assigned applications|Revisar solicitudes asignadas','Confirm interview schedules|Confirmar entrevistas','Prepare selection notes|Preparar notas de selección'],
+ ['Review client brief|Revisar requisitos del cliente','Schedule candidate call|Programar llamada','Update placement notes|Actualizar notas de colocación','Check pending approvals|Revisar aprobaciones','Review interview slate|Revisar entrevistas','Update client notes|Actualizar notas del cliente'],
+ ['Prepare new starter plan|Preparar plan de incorporación','Review candidate shortlist|Revisar preselección','Confirm policy update|Confirmar actualización de políticas']
+];
+const paths={
+ menu:'M4 6h16M4 12h16M4 18h16',back:'m14 5-7 7 7 7',next:'m9 5 7 7-7 7',
+ moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
+ overview:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',applications:'M5 2h10l4 4v16H5ZM14 2v5h5M9 12h6m-6 5h6',
+ calendar:'M3 5h18v16H3ZM7 3v4m10-4v4M3 10h18M8 14h1m5 0h1m-7 3h1m5 0h1',
+ team:'M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0ZM3 21a9 8 0 0 1 18 0Z',activity:'M2 12h5l3-8 4 16 3-8h5',tasks:'M3 5l2 2 3-4m3 3h10M3 12l2 2 3-4m3 3h10M3 19l2 2 3-4m3 3h10'
+};
+const icon=k=>'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="'+paths[k]+'"/></svg>';
+let role=0,section=0,es=false,dark=false,groups,checked,events,filter=-1;
+const t=pair=>pair.split('|')[es?1:0]||pair.split('|')[0];
+const group=()=>Math.max(0,role-2);
+const all=()=>groups[group()];
+const visible=()=>all().filter(r=>role!==2||r.assigned);
+const keys=['overview','applications','team','activity','tasks'];
+const url=i=>'#dashboard/'+roles[role]+'/'+keys[i];
+function reset(){
+ const seed=(people,status)=>people.map((name,id)=>({name,id,status:status[id],assigned:id!==1,client:id%3}));
+ groups=[
+   seed(['María Cruz','José López','Ana Rivera','Diego García','Laura Pérez'],[0,1,3,5,4]),
+   seed(['Lucía Vega','Mateo Lara','Clara Solís','Andrés Ríos','Elena Mora','Pedro Díaz'],[1,3,0,2,1,6]),
+   seed(['Sara Ruiz','Juan León','Isa Vega','Marco Paz'],[2,1,3,7])
+ ];
+ checked=roles.map(()=>new Set());
+ events=groups.map(()=>[]);
+ filter=-1;
+}
+reset();
+const formOptions=roles.map((r,i)=>'<option value="'+r+'">'+names[i].split('|')[0]+'</option>').join('');
+$('#workspace-select').innerHTML=formOptions;
+$('#workspace-grid').innerHTML=[['smb','Growing SMBs','Preview Owner, Manager and Staff roles, from assigned applications to onboarding.'],['independentHR','Independent HR','Manage client accounts, open vacancies, candidate calls and placements.'],['hrpro','HR Professional','Organize recruitment, new starters and people operations.']].map(([r,label,desc])=>'<button type="button" class="workspace-card" data-workspace="'+r+'"><strong>'+label+'</strong><span>'+desc+'</span><b>Open dashboard →</b></button>').join('');
+function renderHeader(){
+ document.documentElement.lang=es?'es':'en';
+ document.body.classList.toggle('dark',dark);
+ document.title='Gabo Services · '+t(names[role])+' · '+t(tabs[section]);
+ $('#role').innerHTML=roles.map((r,i)=>'<option value="'+r+'">'+t(names[i])+'</option>').join('');
+ $('#role').value=roles[role];
+ $('#role').setAttribute('aria-label',t('Preview workspace|Vista del espacio'));
+ $('#lang').textContent=es?'EN':'ES';
+ $('#lang').setAttribute('aria-label',es?'English':'Español');
+ $('#theme').innerHTML=icon(dark?'sun':'moon')+t(dark?'Light|Claro':'Dark|Oscuro');
+ document.querySelectorAll('.exit').forEach(a=>a.textContent=t('Exit preview|Salir de la vista'));
+ $('#menu').innerHTML=icon('menu');
+ $('#menu').setAttribute('aria-label',t('Open menu|Abrir menú'));
+ $('#close-menu').innerHTML=icon('back');
+ $('#close-menu').setAttribute('aria-label',t('Close menu|Cerrar menú'));
+ $('#menu-heading').textContent=t('Main menu|Menú principal');
+ $('#context').textContent=t(names[role])+' · '+t('Preview|Vista previa');
+ $('#heading').textContent=t(['Hiring overview|Contratación','Hiring overview|Contratación','Assigned work|Trabajo asignado','Client overview|Clientes','People operations|Recursos humanos'][role]);
+ $('#subtitle').textContent=t(descriptions[role]);
+ $('#notice').textContent=t('Sample data only. Changes stay in this tab until you reload.|Datos de ejemplo. Los cambios se conservan hasta que recargues esta pestaña.');
+ $('#reset').textContent=t('Reset preview|Restablecer vista');
+ for(const id of ['side','quick']){
+  const nav=$('#'+id);
+  nav.setAttribute('aria-label',t(id==='side'?'Main menu|Menú principal':'Workspace sections|Secciones'));
+  nav.innerHTML=keys.map((k,i)=>'<a href="'+url(i)+'"'+(i===section?' aria-current="page"':'')+'>'+(id==='side'?icon(k):'')+t(i===2&&role===3?'Clients|Clientes':i===2&&role===2?'Interviews|Entrevistas':tabs[i])+'</a>').join('');
+ }
+}
+function taskPanel(){
+ return '<section class="box"><h2>'+t('My tasks|Mis tareas')+'</h2>'+todos[role].slice(0,section?undefined:3).map((label,i)=>'<label class="todo"><input type="checkbox" data-task="'+i+'" '+(checked[role].has(i)?'checked':'')+'><span>'+t(label)+'</span></label>').join('')+(section?'':'<a class="link" href="'+url(4)+'">'+t('View tasks|Ver tareas')+' →</a>')+'</section>';
+}
+function permitted(r){
+ const s=r.status;
+ if(role===2&&r.assigned&&s<=3)return s+1;
+ if(role===1&&[4,6].includes(s))return s+1;
+ if(role===0&&s===5)return 6;
+ if(role>=3&&s<7)return s===3?6:s+1;
+ return null;
+}
+function detail(r){
+ const i=[0,1,2,3,3,3,4,5][r.status],next=permitted(r);
+ const action=['','Mark reviewed|Marcar revisada','Shortlist|Preseleccionar','Schedule interview|Programar entrevista','Request selection|Solicitar selección','Approve as Manager|Aprobar como gerente','Give final approval|Dar aprobación final','Start onboarding|Iniciar incorporación'];
+ let note=role>=3?t(jobs[r.id]):t(['Staff review assigned applications.|El personal revisa las solicitudes asignadas.','Staff can shortlist this applicant.|El personal puede preseleccionar a esta persona.','Staff schedule the interview.|El personal programa la entrevista.','Staff request selection after the interview.|El personal solicita la selección después de la entrevista.','Waiting for Manager approval.|Se requiere la aprobación del gerente.','Manager approved. Waiting for the Owner.|El gerente aprobó. Falta la aprobación del propietario.','Owner approved. The Manager can start onboarding.|El propietario aprobó. El gerente puede iniciar la incorporación.','Onboarding started.|Incorporación iniciada.'][r.status]);
+ if(r.meeting)note+=' · '+t(['Video interview|Videollamada','Phone call|Llamada','In person|Presencial'][r.meeting.kind])+' · '+new Date(r.meeting.date).toLocaleString(es?'es-EC':'en-US',{dateStyle:'medium',timeStyle:'short'});
+ const button=(key,label)=>'<button type="button" class="action" data-'+key+'="'+r.id+'">'+t(label)+'</button>';
+ let controls='';
+ if(role===1&&r.status<4)controls=button('assign',r.assigned?'Remove assignment|Quitar asignación':'Assign to Staff|Asignar al personal');
+ if(next===3)controls+='<form class="controls" data-meeting="'+r.id+'"><select name="kind" aria-label="'+t('Interview type|Tipo de entrevista')+'"><option>'+t('Video interview|Videollamada')+'</option><option>'+t('Phone call|Llamada')+'</option><option>'+t('In person|Presencial')+'</option></select><input type="datetime-local" name="date" aria-label="'+t('Local date and time|Fecha y hora local')+'" required><button class="action">'+t(action[3])+'</button></form>';
+ else if(next!==null)controls+=button('advance',role>=3&&next===6?'Mark selected|Marcar seleccionada':action[next]);
+ return '<div class="detail"><ol class="track">'+stages.map((s,n)=>'<li'+(n<=i?' class="done"':'')+(n===i?' aria-current="step"':'')+'>'+(n<=i?'✓ ':'')+t(s)+'</li>').join('')+'</ol><p>'+note+'</p><div class="controls">'+controls+'</div></div>';
+}
+function applications(rows,opened){
+ const title=t(role===2?'Assigned applications|Solicitudes asignadas':tabs[1]);
+ const extras=section===0?'<a class="link" href="'+url(1)+'">'+t('View all|Ver todas')+' →</a>':role===3?'<select aria-label="'+t('Client|Cliente')+'" id="client"><option value="-1">'+t('All clients|Todos los clientes')+'</option>'+clients.map((c,i)=>'<option value="'+i+'" '+(filter===i?'selected':'')+'>'+c+'</option>').join('')+'</select>':'';
+ const list=rows.map(r=>{
+  const initials=r.name.split(' ').map(s=>s[0]).join('');
+  const extra=role===3?' · '+clients[r.client]:role===1&&r.status<4?' · '+t(r.assigned?'Assigned|Asignada':'Unassigned|Sin asignar'):'';
+  return '<details class="entry" id="row-'+r.id+'" '+(r.id===opened?'open':'')+'><summary><span class="initial t'+r.id+'" aria-hidden="true">'+initials+'</span><span><strong>'+r.name+'</strong><small>'+t(jobs[r.id])+extra+'</small></span><span class="tag t'+[4,5,1,0,5,3,0,1][r.status]+'">'+t(states[r.status])+'</span>'+icon('next')+'</summary>'+detail(r)+'</details>';
+ }).join('');
+ return '<section class="box"><div class="between"><h2>'+title+'</h2>'+extras+'</div>'+(list||'<p>'+t('No matching applications.|No hay solicitudes.')+'</p>')+'</section>';
+}
+function info(label,value){
+ return '<div class="info"><div><strong>'+label+'</strong><small>'+value+'</small></div></div>';
+}
+function directory(rows,opened){
+ if(role===2)return applications(rows.filter(r=>r.status===3),opened);
+ if(role===3)return '<section class="box"><h2>'+t('Clients|Clientes')+'</h2>'+clients.map((c,i)=>'<div class="between">'+info(c,rows.filter(r=>r.client===i).length+' '+t('applications|solicitudes'))+'<button class="link" data-client="'+i+'">'+t('View applications|Ver solicitudes')+' →</button></div>').join('')+'</section>';
+ if(role===4)return '<section class="box"><h2>'+t('Team|Equipo')+'</h2>'+info(t('People team|Recursos humanos'),t('Recruiting plan in review|Plan de contratación en revisión'))+info(t('Operations|Operaciones'),t('Policy update received|Actualización de política recibida'))+info(t('New starters|Nuevos ingresos'),t('Onboarding in progress|Incorporación en curso'))+'</section>';
+ return '<section class="box"><h2>'+t('Team responsibilities|Responsabilidades del equipo')+'</h2>'+names.slice(0,3).map((n,i)=>info(t(n),t(descriptions[i]))).join('')+'<p>'+t('Only the Owner can invite Managers and Staff. Invitations are disabled in this preview.|Solo el propietario puede invitar a gerentes y personal. Las invitaciones están deshabilitadas en esta vista.')+'</p></section>';
+}
+function panels(opened){
+ const rows=visible(),g=group();
+ let html='';
+ if(section===0){
+  const metrics=[['applications',tabs[1],rows.length],['calendar','Interviews|Entrevistas',rows.filter(r=>r.status===3).length],
+   role===3?['team','Clients|Clientes',clients.length]:role===4?['team',stages[5],rows.filter(r=>r.status===7).length]:['team',states[5],rows.filter(r=>role===2?[4,5].includes(r.status):r.status===(role===0?5:4)).length]];
+  html='<section class="box summary">'+metrics.map(([key,label,n])=>'<div class="measure">'+icon(key)+'<span>'+t(label)+'<b>'+n+'</b></span></div>').join('')+'</section><div class="split">'+applications(rows.slice(0,5),opened)+taskPanel()+'</div>';
+ }else if(section===1)html=applications(rows.filter(r=>role!==3||filter===-1||r.client===filter),opened);
+ else if(section===2)html=directory(rows,opened);
+ else if(section===3){
+  const history=events[g].filter(e=>rows.some(r=>r.id===e.id)).map(e=>info(all()[e.id].name,t(names[e.actor])+' · '+t(e.message))).join('');
+  html='<section class="box"><h2>'+t('Activity|Actividad')+'</h2>'+(history||rows.map(r=>info(r.name,t(jobs[r.id])+' · '+t(states[r.status]))).join('')||'<p>'+t('No activity yet.|Sin actividad.')+'</p>')+'</section>';
+ }else html=taskPanel();
+ $('#panels').innerHTML=html;
+ if(opened!==undefined){
+  const target=$('#row-'+opened+' summary')||$('#panels h2');
+  target.tabIndex=0;
+  target.focus({preventScroll:true});
+ }
+}
+function change(r,assign,meeting){
+ if(!r)return;
+ let message;
+ if(assign){
+  if(role!==1||r.status>=4)return;
+  r.assigned=!r.assigned;
+  message=r.assigned?'Assigned to Staff|Asignada al personal':'Assignment removed|Asignación eliminada';
+ }else{
+  const next=permitted(r);
+  if(next===null||(next===3&&!meeting))return;
+  if(meeting)r.meeting=meeting;
+  r.status=next;
+  message=states[next];
+ }
+ events[group()].unshift({actor:role,id:r.id,message});
+ panels(r.id);
+}
+const drawer=$('#drawer');
+function closeMenu(){
+ if(drawer.open)drawer.close();
+ $('#menu').setAttribute('aria-expanded','false');
+}
+$('#menu').onclick=()=>{
+ if(drawer.open)return closeMenu();
+ drawer.showModal();
+ $('#menu').setAttribute('aria-expanded','true');
+};
+$('#close-menu').onclick=closeMenu;
+drawer.addEventListener('cancel',e=>{e.preventDefault();closeMenu()});
+drawer.addEventListener('click',e=>{if(e.target===drawer||e.target.closest('a'))closeMenu()});
+function mode(signup){
+ $('#account-title').textContent=signup?'Create a new account':'Welcome back.';
+ $('#name-field').hidden=!signup;
+ $('#signin-tab').setAttribute('aria-selected',String(!signup));
+ $('#signup-tab').setAttribute('aria-selected',String(signup));
+}
+function route(){
+ closeMenu();
+ const [view,key,part]=location.hash.slice(1).split('/');
+ const dashboard=view==='dashboard',account=view==='account';
+ if(dashboard&&!roles.includes(key)){
+  location.replace(key==='freelance'?'#dashboard/independentHR':'#plans');return;
+ }
+ $('#home').hidden=account||dashboard;
+ $('#account').hidden=!account;
+ $('#dashboard').hidden=!dashboard;
+ document.body.classList.toggle('preview',dashboard);
+ document.body.classList.remove('dark');
+ document.documentElement.lang='en';
+ $('.mobile-menu').open=false;
+ if(dashboard){
+  role=roles.indexOf(key);
+  section=Math.max(0,keys.indexOf(part));
+  if(section!==1||role!==3)filter=-1;
+  renderHeader();panels();
+  $('#heading').focus({preventScroll:true});
+ }else{
+  document.title='Gabo Services · '+(account?'Account preview':'HR workspaces');
+  if(account){mode(key==='signup');$('#workspace-select').value=roles[role]}
+ }
+ if(['platform','audiences','workspaces','plans','about'].includes(view))document.getElementById(view).scrollIntoView();
+ else window.scrollTo(0,0);
+}
+document.addEventListener('click',event=>{
+ const b=event.target.closest('button');
+ if(event.target.closest('.mobile-menu nav'))$('.mobile-menu').open=false;
+ if(!b)return;
+ const d=b.dataset;
+ if(d.workspace)location.hash='dashboard/'+d.workspace;
+ if(d.openAuth)location.hash='account/'+d.openAuth;
+ if(b.id==='signin-tab'||b.id==='signup-tab')mode(b.id==='signup-tab');
+ if(b.id==='theme'||b.id==='lang'){
+  const open=$('.entry[open]');
+  if(b.id==='theme')dark=!dark;else es=!es;
+  renderHeader();panels(open?Number(open.id.slice(4)):undefined);
+ }
+ if(b.id==='reset'){reset();panels()}
+ if(d.advance!==undefined||d.assign!==undefined)change(all()[Number(d.advance??d.assign)],d.assign!==undefined);
+ if(d.client!==undefined){filter=Number(d.client);location.hash=url(1)}
+});
+$('#panels').addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset.task!==undefined){
+  const set=checked[role],i=Number(el.dataset.task);
+  if(el.checked)set.add(i);else set.delete(i);
+ }
+ if(el.id==='client'){filter=Number(el.value);panels();$('#client').focus()}
+});
+$('#panels').addEventListener('submit',e=>{
+ e.preventDefault();
+ const f=e.target,r=all()[Number(f.dataset.meeting)];
+ if(!r||permitted(r)!==3)return;
+ const date=f.elements.date.value;
+ if(!Number.isFinite(Date.parse(date)))return;
+ change(r,false,{date,kind:f.elements.kind.selectedIndex});
+});
+$('#account-form').onsubmit=e=>{e.preventDefault();location.hash='dashboard/'+$('#workspace-select').value};
+$('#role').onchange=e=>{location.hash='dashboard/'+e.target.value};
+window.addEventListener('hashchange',route);
+route();
 })();
 </script>
 </body></html>
