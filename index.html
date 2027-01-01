@@ -218,6 +218,87 @@ body:has(dialog[open]){overflow:hidden}
 @media print{#work-checks,.wc-menu{display:none!important}}
 
 #work-checks{scroll-margin-top:8px}
+/* Dashboard identity, account navigation and profile editor */
+#dashboard .wordmark {
+ display:flex;align-items:center;gap:10px;min-width:0;
+ font-size:clamp(1.1rem,1.7vw,1.52rem);max-width:36%;padding-block:3px
+}
+.wordmark .user-name{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#dashboard .wordmark:hover{color:var(--accent)}
+.user-picture{display:grid;place-items:center;flex:none;width:38px;height:38px;border-radius:50%;background:var(--sage);color:var(--accent);font:700 .86rem Arial,sans-serif;overflow:hidden}
+.user-picture img{width:100%;height:100%;object-fit:cover}
+#drawer .rail{gap:14px}
+#drawer .rail>.between{flex-wrap:nowrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+#menu-heading a{color:inherit}
+#menu-heading a:hover{color:var(--accent)}
+#drawer #close-menu{flex:none}
+#drawer #side{gap:3px}
+#account-links{border-top:1px solid var(--line);padding-top:10px;display:grid;gap:3px}
+#account-links a{display:flex;align-items:center;gap:12px;min-height:46px;padding:10px 12px;border-radius:9px;font-weight:600}
+#account-links a:is(:hover,[aria-current]){background:var(--paper);color:var(--accent)}
+@media(min-height:540px){
+ #drawer .rail{height:100%;min-height:0}
+ #drawer #side{flex:1 1 auto;min-height:0;align-content:start;overflow-y:auto;padding:4px;scrollbar-width:thin}
+ #drawer .rail>:not(#side){flex:none}
+}
+#dashboard.account-page .intro{min-height:0}
+#dashboard.account-page #work-checks:not(:has([aria-expanded="true"])){display:none}
+.account-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(290px,1fr);gap:var(--gap);align-items:start}
+.account-grid .box{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.account-aside{display:grid;min-width:0;gap:var(--gap)}
+.account-grid .box>h2{margin:0}
+#dashboard .account-grid h2{font-size:clamp(1.32rem,2vw,1.65rem)}
+.account-grid h3{font-size:1.3rem}
+.account-grid .caption{line-height:1.45;font-size:.93rem}
+#dashboard .account-grid .group-title{font:700 .75rem Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.account-grid .picture-line,.account-grid .save-row{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+.account-grid .picture-line{padding-bottom:16px;border-bottom:1px solid var(--line)}
+.account-grid .picture-line>div{flex:1;min-width:min(210px,100%);max-width:100%}
+.account-grid .user-picture{width:78px;height:78px;font-size:1.4rem}
+.account-grid .pref-row{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;gap:8px}
+.pref-row>label,.pref-label{font-weight:600;font-size:.92rem}
+.account-grid input:not([type=checkbox]){
+ background:var(--paper);color:var(--ink);padding:10px 12px;border:1px solid var(--line);
+ border-radius:9px;width:100%;min-width:0;min-height:46px;font:1rem/1.4 Arial,sans-serif
+}
+.account-grid input[readonly]{background:var(--bg);color:var(--muted)}
+#dashboard .account-grid input[type=file]{padding:4px;border:none;font-size:.85rem}
+.account-grid input::file-selector-button{border:1px solid var(--line);background:var(--sage);color:var(--ink);padding:9px 12px;border-radius:8px;cursor:pointer}
+.account-grid .pref-public{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:12px}
+.account-grid .switch-label{position:relative;display:inline-flex;align-items:center;justify-content:flex-end;gap:8px;font-size:.82rem;min-height:46px;cursor:pointer;font-weight:600}
+.switch-label input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;margin:0}
+.switch-label i{width:44px;height:25px;flex:none;background:#707780;border-radius:24px;padding:3px;box-sizing:border-box}
+.switch-label i:before{content:"";display:block;background:white;width:19px;height:19px;border-radius:50%}
+.switch-label input:checked+i{background:#168447}
+.switch-label input:checked+i:before{transform:translateX(19px)}
+.switch-label input:focus-visible+i{outline:3px solid #c48b21;outline-offset:3px}
+.switch-label:has(:disabled){cursor:default;opacity:.75}
+.switch-label input:disabled{cursor:default}
+@media(forced-colors:active){.switch-label input{position:static;opacity:1;width:24px;height:24px}.switch-label i{display:none}}
+.account-grid .save-row{border-top:1px solid var(--line);padding-top:16px}
+.account-grid .save-row [role=status]{flex:1;min-width:min(140px,100%);font-size:.9rem;color:var(--accent)}
+.account-grid .profile-output{background:var(--sage);padding:18px;border-radius:12px;display:grid;gap:12px;min-width:0}
+.profile-output>div{min-width:0;white-space:pre-wrap}
+.profile-output small{margin-bottom:3px}
+#dashboard .account-grid .pref-error{color:#ad3535}
+.dark #dashboard .account-grid .pref-error{color:#ffb6ad}
+#dashboard .account-grid .page-link{font-weight:bold;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:900px){
+ .account-grid{grid-template-columns:minmax(0,1fr)}
+ #dashboard .wordmark{max-width:100%}
+}
+@media(max-width:760px){
+ #dashboard .wordmark{margin-right:0;gap:6px}
+ .wordmark .user-picture{width:30px;height:30px;font-size:.72rem}
+}
+@media(max-width:480px){
+ .account-grid .pref-public{grid-template-columns:minmax(0,1fr);gap:0}
+ .account-grid .switch-label{justify-self:end}
+ .account-grid .picture-line>div{flex-basis:100%}
+ #dashboard .wordmark{font-size:1rem}
+}
+@media(max-width:380px){.wordmark .user-picture{display:none}}
+
 </style>
 <link rel="stylesheet" href="assets/responsive/layout.css">
 <script type="module" src="assets/responsive/layout.js"></script>
@@ -237,17 +318,17 @@ body:has(dialog[open]){overflow:hidden}
 <section class="audience-band" id="audiences"><div class="section"><p class="eyebrow">Designed for people and growing teams</p><h2 class="section-title">Three focused experiences.</h2><div class="audience-grid"><article><span>For professionals</span><h3>Independent HR</h3><p>Practical tools for recruiters, HR professionals, and consultants.</p><button type="button" data-workspace="independentHR">See the workspace →</button></article><article><span>For organizations</span><h3>Growing SMBs</h3><p>A simpler way to coordinate hiring, onboarding, and authorized staff.</p><button type="button" data-workspace="smb">See the workspace →</button></article><article><span>For internal teams</span><h3>HR Professional</h3><p>Coordinate recruitment, onboarding and people operations.</p><button type="button" data-workspace="hrpro">See the workspace →</button></article></div></div></section>
 <section class="section" id="workspaces"><p class="eyebrow">Role-based workspaces</p><h2 class="section-title">The right view for the work at hand.</h2><p class="section-intro">Each workspace presents relevant information while respecting role and tenant boundaries.</p><div class="role-grid"><article><strong>✓ SMB</strong><p>Roles, candidates, onboarding, and team access.</p></article><article><strong>✓ Staff</strong><p>Assigned work within approved responsibilities.</p></article><article><strong>✓ Manager</strong><p>Assign applications, approve selections and start onboarding.</p></article></div><div class="dashboard-callout"><div><p class="eyebrow">Interactive sample</p><h3>Explore every dashboard.</h3><p>Try the Owner, Manager and Staff views or explore our HR workspaces.</p></div><a class="button gold" href="#plans">Open dashboards →</a></div></section><section class="section" id="plans"><p class="eyebrow">Premium plans</p><h2 class="section-title">Start simply. Grow with purpose.</h2><div class="workspace-grid" id="workspace-grid"></div><p class="roadmap">Future roadmap: Recruitment Agency, HR Business, and Enterprise.</p></section>
 <section class="about-band" id="about"><div class="section about-layout"><div class="io-mark">g</div><div><p class="eyebrow">Gabo IO</p><h2 class="section-title">Helpful guidance. Human decisions.</h2><p>Gabo IO is designed to help users navigate the platform and find the right next step. Authorized people remain accountable for employment decisions.</p></div></div></section><section class="closing"><p class="eyebrow">Gabo Services</p><h2>Professional for leadership.<br>Friendly for people.</h2><a class="button gold" href="#home">Review from the beginning →</a></section></div>
-<div id="account" class="view" hidden><div class="auth-layout"><section class="auth-left" aria-labelledby="account-title"><p class="eyebrow">Gabo Services</p><h1 id="account-title">Welcome back.</h1><p>Explore the account flow and dashboard layout with sample information.</p><div class="auth-card"><div class="tabs" role="tablist" aria-label="Account access"><button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button></div><form id="account-form"><div class="field" id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" value="Jordan Taylor" readonly></div><div class="field"><label for="workspace-select">Workspace</label><select id="workspace-select" required></select></div><div class="field"><label for="email">Sample email address</label><input id="email" type="email" value="jordan@example.com" readonly></div><div class="field"><label for="password">Sample password</label><input id="password" type="password" value="preview-only" readonly></div><button class="button gold" type="submit" style="width:100%">View dashboard <span aria-hidden="true">→</span></button><p class="form-note">Front end preview only. This form does not create an account or sign you in.</p></form></div><p><a href="#home">← Back to home</a></p></section><aside class="auth-right"><div class="auth-orb" aria-hidden="true"></div><h2>Your business.<br>Connected.</h2><p>Connecting businesses and HR professionals around the world.</p></aside></div></div>
+<div id="account" class="view" hidden><div class="auth-layout"><section class="auth-left" aria-labelledby="account-title"><p class="eyebrow">Gabo Services</p><h1 id="account-title">Welcome back.</h1><p>Explore the account flow and dashboard layout with sample information.</p><div class="auth-card"><div class="tabs" role="tablist" aria-label="Account access"><button id="signin-tab" type="button" role="tab" aria-selected="true">Sign in</button><button id="signup-tab" type="button" role="tab" aria-selected="false">Create account</button></div><form id="account-form"><div class="field" id="name-field" hidden><label for="full-name">Full name</label><input id="full-name" value="Jordan Taylor" readonly></div><div class="field"><label for="workspace-select">Workspace</label><select id="workspace-select" required></select></div><div class="field"><label for="email">Sample email address</label><input id="email" type="text" value="j•••••@e••••••.com" readonly></div><div class="field"><label for="password">Sample password</label><input id="password" type="password" value="preview-only" readonly></div><button class="button gold" type="submit" style="width:100%">View dashboard <span aria-hidden="true">→</span></button><p class="form-note">Front end preview only. This form does not create an account or sign you in.</p></form></div><p><a href="#home">← Back to home</a></p></section><aside class="auth-right"><div class="auth-orb" aria-hidden="true"></div><h2>Your business.<br>Connected.</h2><p>Connecting businesses and HR professionals around the world.</p></aside></div></div>
 <div id="dashboard" hidden>
 <header class="toolbar"><div class="frame tools">
 <button id="menu" class="round" aria-controls="drawer" aria-expanded="false"></button>
-<a href="#plans" class="wordmark">Gabo Services</a>
+<a id="current-user" class="wordmark" href="#dashboard/smb/settings"><span class="user-picture" aria-hidden="true"></span><span class="user-name"></span></a>
 <select id="role"></select>
 <button id="lang"></button><button id="theme"></button><a href="#plans" class="exit"></a>
 </div></header>
 <dialog id="drawer" aria-labelledby="menu-heading">
-<div class="rail"><div class="between"><h2 id="menu-heading"></h2><button id="close-menu" class="round"></button></div>
-<nav id="side"></nav><a href="#plans" class="exit"></a></div></dialog>
+<div class="rail"><div class="between"><h2 id="menu-heading"><a href="#plans">Gabo Services</a></h2><button id="close-menu" class="round"></button></div>
+<nav id="side"></nav><nav id="account-links"></nav><a href="#plans" class="exit"></a></div></dialog>
 <div class="frame content">
 <div class="intro"><div id="context"></div><h1 tabindex="-1" id="heading"></h1><p id="subtitle"></p></div>
 <nav id="quick"></nav><div id="panels"></div>
@@ -271,7 +352,7 @@ const jobs=['Customer Support Associate|Atención al cliente','Operations Assist
 const clients=['Casa Verde Market','Norte Studio','Sol & Mar'];
 const stages=['Received|Recibida','Review|Revisión','Shortlist|Preselección','Interview|Entrevista','Selection|Selección','Onboarding|Incorporación'];
 const states=['Received|Recibida','In review|En revisión','Shortlisted|Preselección','Interview|Entrevista','Manager review|Revisión gerencial','Awaiting approval|Aprobación pendiente','Selected|Seleccionada','Onboarding|Incorporación'];
-const tabs=['Overview|Resumen','Applications|Solicitudes','Team|Equipo','Activity|Actividad','Tasks|Tareas'];
+const tabs=['Overview|Resumen','Applications|Solicitudes','Team|Equipo','Activity|Actividad','Tasks|Tareas','Settings|Ajustes','Configurations|Configuraciones'];
 const todos=[
  ['Check pending approvals|Consultar aprobaciones pendientes','Review team access|Revisar accesos del equipo','Confirm open positions|Confirmar vacantes'],
  ['Check staff assignments|Verificar asignaciones','Review selection requests|Revisar solicitudes de selección','Prepare onboarding checklist|Preparar la incorporación'],
@@ -280,6 +361,8 @@ const todos=[
  ['Prepare new starter plan|Preparar plan de incorporación','Review candidate shortlist|Revisar preselección','Confirm policy update|Confirmar actualización de políticas']
 ];
 const paths={
+ settings:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18ZM15 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM6 18a7 7 0 0 1 12 0',
+ configurations:'M3 6h4m4 0h10M3 12h10m4 0h4M3 18h4m4 0h10M11 6a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM17 12a2 2 0 1 1-4 0 2 2 0 1 1 4 0ZM11 18a2 2 0 1 1-4 0 2 2 0 1 1 4 0Z',
  menu:'M4 6h16M4 12h16M4 18h16',back:'m14 5-7 7 7 7',next:'m9 5 7 7-7 7',
  moon:'M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z',sun:'M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0',
  overview:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',applications:'M5 2h10l4 4v16H5ZM14 2v5h5M9 12h6m-6 5h6',
@@ -292,7 +375,20 @@ const t=pair=>pair.split('|')[es?1:0]||pair.split('|')[0];
 const group=()=>Math.max(0,role-2);
 const all=()=>groups[group()];
 const visible=()=>all().filter(r=>role!==2||r.assigned);
-const keys=['overview','applications','team','activity','tasks'];
+const keys=['overview','applications','team','activity','tasks','settings','configurations'];
+const pageLabel=i=>t(i===2&&role===3?'Clients|Clientes':i===2&&role===2?'Interviews|Entrevistas':tabs[i]);
+function pageSummary(){
+ const copy=[
+  descriptions[role],
+  role===2?'Review the applications assigned to you.|Revisa las solicitudes que tienes asignadas.':'Review candidates and follow their progress.|Revisa las candidaturas y sigue su progreso.',
+  role===2?'See your scheduled candidate interviews.|Consulta las entrevistas programadas.':role===3?'View applications by client.|Consulta las solicitudes por cliente.':'See who handles each step of hiring.|Consulta quién se encarga de cada etapa de contratación.',
+  'Follow recent changes to applications.|Revisa los cambios recientes en las solicitudes.',
+  'Keep track of your hiring tasks.|Lleva el control de tus tareas de contratación.',
+  'Use sample details only. Changes last until you reload this tab.|Usa solo datos de ejemplo. Los cambios duran hasta que recargues esta pestaña.',
+  role===1||role===2?'View the business profile managed by your SMB Owner.|Consulta el perfil del negocio administrado por el propietario de la PYME.':'Review your business details and choose what others can see.|Revisa los datos del negocio y elige qué pueden ver los demás.'
+ ];
+ return t(copy[section]);
+}
 const url=i=>'#dashboard/'+roles[role]+'/'+keys[i];
 function reset(){
  const seed=(people,status)=>people.map((name,id)=>({name,id,status:status[id],assigned:id!==1,client:id%3}));
@@ -425,10 +521,247 @@ function revealApplication(){
  row.querySelector('summary').focus({preventScroll:true});
  row.scrollIntoView({block:'start'});
 }
+// Personal records belong to individual demo users. SMB business details
+// belong to the shared workspace. Nothing here is sent to a server.
+const preferences = (() => {
+ const demoNames=['Jordan Taylor','Alex Morgan','Sam Rivera','Cameron Lee','Casey Park'];
+ const sampleEmails=demoNames.map(name=>name.split(' ')[0].toLowerCase()+'@example.com');
+ const maskedEmails=sampleEmails.map(email=>email[0]+'••••@e••••••.com');
+ const labels={
+  name:'Full name|Nombre completo', photo:'Profile picture|Foto de perfil',
+  phone:'Phone number|Teléfono', recovery:'Recovery email|Correo de recuperación',
+  officePhone:'Business phone|Teléfono comercial',company:'Business name|Nombre comercial', address:'Business address|Dirección comercial',
+  facebook:'Facebook', instagram:'Instagram', x:'X', whatsapp:'WhatsApp'
+ };
+ const social=['facebook','instagram','x','whatsapp'];
+ const personal=['name','phone','recovery'];
+ const business=['company','address','officePhone',...social];
+ const canEditBusiness=()=>role===0||role>2;
+ const canEdit=()=>section===5 || (section===6 && canEditBusiness());
+ const key=()=>section===5?'user:'+role:'company:'+group();
+ const record=()=>section===5?users[role]:companies[group()];
+ let users,companies,drafts;
+ function reset(){
+  users=demoNames.map(name=>({name,photo:'',phone:'',recovery:'',shown:{},sample:'preview-only'}));
+  companies=[0,1,2].map(()=>({shown:{}}));
+  drafts=new Map();
+ }
+ reset();
+ function draft(){
+  const saved=record();
+  if(!canEdit())return saved;
+  if(!drafts.has(key()))drafts.set(key(),{...saved,shown:{...saved.shown}});
+  return drafts.get(key());
+ }
+ function picture(host,user){
+  host.replaceChildren();
+  if(user.photo){
+   const image=document.createElement('img');
+   image.alt='';image.src=user.photo;host.append(image);
+  }else{
+   host.textContent=user.name.trim().split(/\s+/).slice(0,2).map(n=>Array.from(n)[0]).join('').toUpperCase();
+  }
+ }
+ function identity(){
+  const user=users[role],link=$('#current-user');
+  link.href=url(5);
+  link.title=user.name;
+  link.setAttribute('aria-label',user.name+' · '+t('Settings|Ajustes'));
+  $('#current-user .user-name').textContent=user.name;
+  picture($('#current-user .user-picture'),user);
+ }
+ function switchFor(field){
+  const label=t(labels[field]);
+  return '<label class="switch-label"><span>'+t('Public|Público')+'</span>'+
+   '<input type="checkbox" role="switch" data-show="'+field+'" aria-label="'+t('Show publicly|Mostrar al público')+' · '+label+'"'+
+   (draft().shown[field]?' checked':'')+(canEdit()?'':' disabled')+'><i aria-hidden="true"></i></label>';
+ }
+ function input(field){
+  const type=field==='recovery'?'email':['phone','officePhone'].includes(field)?'tel':'text';
+  const hint=social.includes(field)?(field==='whatsapp'?t('Number, username or URL|Número, usuario o URL'):t('Username or URL|Usuario o URL')):'';
+  const control='<div class="pref-row"><label for="pref-'+field+'">'+t(labels[field])+'</label>'+
+   '<input id="pref-'+field+'" data-field="'+field+'" type="'+type+'" autocomplete="off" maxlength="'+
+   (field==='name'?80:type==='tel'?32:254)+'" placeholder="'+hint+'"'+(field==='name'?' required':'')+(canEdit()?'':' readonly')+'></div>';
+  return field==='recovery'?control:'<div class="pref-public">'+control+switchFor(field)+'</div>';
+ }
+ function renderPublic(){
+  const output=$('#public-card');
+  output.replaceChildren();
+  const user=section===5?draft():users[role];
+  const company=section===6?draft():companies[group()];
+  if(user.shown.photo && user.photo){
+   const avatar=document.createElement('span');avatar.className='user-picture';picture(avatar,user);output.append(avatar);
+  }
+  for(const field of ['name','phone',...business]){
+   const data=personal.includes(field)?user:company;
+   const value=data[field]?.trim();
+   if(!value || !data.shown[field])continue;
+   const row=document.createElement('div'),label=document.createElement('small');
+   label.textContent=t(labels[field]);row.append(label,document.createTextNode(value));output.append(row);
+  }
+  if(!output.childElementCount)output.textContent=t('No public details selected.|No hay datos públicos seleccionados.');
+ }
+ function refreshPhoto(){
+  picture($('#edit-picture'),draft());
+  $('#remove-picture').hidden=!draft().photo;
+ }
+ function profileFields(){
+  return '<h2>'+t('End-user profile|Perfil de usuario')+'</h2>'+
+   '<div class="picture-line"><span id="edit-picture" class="user-picture" aria-hidden="true"></span>'+
+   '<div><label class="pref-label" for="profile-photo">'+t('Upload picture|Subir foto')+'</label>'+
+   '<input id="profile-photo" type="file" accept="image/jpeg,image/png,image/webp">'+
+   '<small>JPG, PNG, WebP · 5 MB</small><button type="button" id="remove-picture" class="link">'+t('Remove picture|Quitar foto')+'</button></div>'+
+   switchFor('photo')+'</div>'+input('name')+input('phone')+
+   '<div class="pref-row"><label for="masked-email">'+t('Sign-in email · Private|Correo de acceso · Privado')+'</label>'+
+   '<input id="masked-email" type="text" readonly value="'+maskedEmails[role]+'"></div>'+
+   input('recovery')+'<small>'+t('Private. Use a different sample address. Recovery emails are disabled in this preview.|Privado. Usa otra dirección de ejemplo. Esta vista no envía correos de recuperación.')+'</small>';
+ }
+ function companyFields(){
+  return '<h2>'+t('Business profile|Perfil del negocio')+'</h2>'+
+   '<p class="caption">'+t(canEditBusiness()?'Choose which details appear on the business profile.|Elige qué datos aparecen en el perfil del negocio.':'Only the SMB Owner can edit the business profile and its visibility.|Solo el propietario de la PYME puede editar el perfil del negocio y su visibilidad.')+'</p>'+
+   input('company')+input('address')+input('officePhone')+'<h3>'+t('Social accounts|Redes sociales')+'</h3>'+social.map(input).join('');
+ }
+ function passwordCard(){
+  return '<section class="box"><h2>'+t('Change password|Cambiar contraseña')+'</h2>'+
+   '<p class="caption">'+t('Try a generated password for the sample account. This does not change a live login.|Prueba una contraseña generada para la cuenta de ejemplo. No cambia el acceso real.')+'</p>'+
+   '<div class="pref-row"><label for="sample-current">'+t('Current sample password|Contraseña de ejemplo actual')+'</label>'+
+   '<input id="sample-current" type="password" autocomplete="off" readonly></div>'+
+   '<button type="button" id="change-sample">'+t('Change password|Cambiar contraseña')+'</button>'+
+   '<div class="pref-row" id="password-review" hidden><label for="sample-next">'+t('New sample password|Nueva contraseña de ejemplo')+'</label>'+
+   '<input id="sample-next" type="text" readonly><div class="controls"><button class="action" type="button" id="confirm-sample">'+t('Confirm change|Confirmar cambio')+'</button>'+
+   '<button type="button" id="cancel-sample">'+t('Cancel|Cancelar')+'</button></div></div>'+
+   '<small id="password-note" role="status"></small></section>';
+ }
+ function bindPassword(){
+  const current=$('#sample-current'),next=$('#sample-next'),review=$('#password-review'),start=$('#change-sample'),note=$('#password-note');
+  current.value=users[role].sample;
+  start.onclick=()=>{
+   next.value='demo-'+crypto.randomUUID().slice(0,8);
+   note.textContent='';review.hidden=false;start.hidden=true;next.focus();
+  };
+  function finish(){
+   next.value='';review.hidden=true;start.hidden=false;start.focus();
+  }
+  $('#cancel-sample').onclick=finish;
+  $('#confirm-sample').onclick=()=>{
+   if(!next.value)return;
+   current.value=users[role].sample=next.value;
+   finish();
+   note.textContent=t('Sample password changed for this tab.|Contraseña de ejemplo actualizada en esta pestaña.');
+  };
+ }
+ async function readPhoto(file){
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>5*1024*1024)throw Error('image');
+  const source=URL.createObjectURL(file);
+  try{
+   const image=new Image();
+   image.src=source;await image.decode();
+   const size=Math.min(384,image.naturalWidth,image.naturalHeight);
+   if(!size)throw Error('image');
+   const side=Math.min(image.naturalWidth,image.naturalHeight);
+   const canvas=document.createElement('canvas');
+   canvas.width=canvas.height=size;
+   canvas.getContext('2d').drawImage(image,(image.naturalWidth-side)/2,(image.naturalHeight-side)/2,side,side,0,0,size,size);
+   return canvas.toDataURL('image/png');
+  }finally{URL.revokeObjectURL(source)}
+ }
+ function render(){
+  const person=section===5;
+  const actions=canEdit()?'<div class="save-row"><button class="action" type="submit">'+t('Save changes|Guardar cambios')+'</button>'+
+   '<button type="button" id="discard-profile">'+t('Discard|Descartar')+'</button><span role="status" id="profile-note"></span></div>':'';
+  $('#panels').innerHTML='<div class="account-grid"><form id="preferences" class="box" autocomplete="off">'+
+   (person?profileFields():companyFields())+actions+'</form><aside class="account-aside">'+
+   '<section class="box"><p class="group-title">'+t('Visibility|Visibilidad')+'</p><h2>'+t('Public profile preview|Vista del perfil público')+'</h2>'+
+   '<p class="caption">'+t('Only fields switched on appear below. Nothing is published from this preview.|Solo aparecen los campos activados. Esta vista no publica ningún dato.')+'</p>'+
+   '<div id="public-card" class="profile-output"></div><a class="page-link" href="'+url(person?6:5)+'">'+
+   t(person?'Business configurations|Configuración del negocio':'Personal settings|Ajustes personales')+' →</a></section>'+
+   (person?passwordCard():'')+'</aside></div>';
+  const form=$('#preferences'),data=draft(),fields=person?personal:business;
+  for(const field of fields)$('#pref-'+field).value=data[field]||'';
+  renderPublic();
+  if(person){refreshPhoto();bindPassword()}
+  if(!canEdit())return;
+  const note=$('#profile-note'),save=form.querySelector('[type=submit]');
+  const notify=(message='',error=false)=>{
+   note.classList.toggle('pref-error',error);note.textContent=t(message);
+  };
+  const dirty=()=>notify('Unsaved changes|Cambios sin guardar');
+  if(fields.some(k=>data[k]!==record()[k]) || data.photo!==record().photo || Object.keys(data.shown).some(k=>data.shown[k]!==record().shown[k]))dirty();
+  function updateField(input){
+   const field=input.dataset.field;
+   if(!fields.includes(field))return;
+   input.setCustomValidity('');data[field]=input.value;
+   if(field==='name'&&!input.value.trim())input.setCustomValidity(t('Enter a name.|Escribe un nombre.'));
+   if(field==='recovery'&&input.value.trim().toLowerCase()===sampleEmails[role])
+    input.setCustomValidity(t('Use a different email.|Usa un correo diferente.'));
+   if(input.type==='tel'&&input.value.trim()&&!/^\+?\d{6,15}$/.test(input.value.replace(/[ ()-]/g,'')))
+    input.setCustomValidity(t('Check the phone number.|Revisa el número de teléfono.'));
+  }
+  form.oninput=e=>{
+   if(!e.target.dataset.field)return;
+   updateField(e.target);dirty();renderPublic();
+  };
+  form.onchange=e=>{
+   const input=e.target,field=input.dataset.show;
+   if(!field||field==='recovery'||!(fields.includes(field)||(person&&field==='photo')))return;
+   data.shown[field]=input.checked;dirty();renderPublic();
+  };
+  if(person){
+   const file=$('#profile-photo'),remove=$('#remove-picture');
+   file.onchange=async()=>{
+    const picked=file.files[0];
+    if(!picked)return;
+    file.disabled=remove.disabled=save.disabled=true;
+    notify('Reading picture…|Cargando foto…');
+    try{
+     const image=await readPhoto(picked);
+     if(!form.isConnected)return;
+     data.photo=image;refreshPhoto();dirty();renderPublic();
+    }catch{
+     if(form.isConnected)notify('Choose a valid JPG, PNG or WebP up to 5 MB.|Elige una imagen JPG, PNG o WebP válida de hasta 5 MB.',true);
+    }finally{file.value='';file.disabled=remove.disabled=save.disabled=false}
+   };
+   remove.onclick=()=>{
+    data.photo='';data.shown.photo=false;
+    form.querySelector('[data-show="photo"]').checked=false;
+    refreshPhoto();dirty();renderPublic();file.focus();
+   };
+  }
+  $('#discard-profile').onclick=()=>{
+   drafts.delete(key());render();$('#pref-'+fields[0]).focus();
+  };
+  form.onsubmit=e=>{
+   e.preventDefault();
+   if(!canEdit()||save.disabled||!form.isConnected)return;
+   for(const field of fields){
+    const input=$('#pref-'+field);
+    input.value=input.value.trim();
+    updateField(input);
+   }
+   if(!form.reportValidity())return;
+   const saved=record();
+   for(const field of fields)saved[field]=data[field];
+   if(person)saved.photo=data.photo;
+   saved.shown={...data.shown};
+   identity();renderPublic();notify('Saved in this tab.|Guardado en esta pestaña.');
+  };
+ }
+ function syncSample(){
+  const index=roles.indexOf($('#workspace-select').value);
+  if(index<0)return;
+  $('#full-name').value=users[index].name;
+  $('#password').value=users[index].sample;
+  $('#email').value=maskedEmails[index];
+ }
+ return {render,identity,reset,syncSample};
+})();
+
 function renderHeader(){
  document.documentElement.lang=es?'es':'en';
  document.body.classList.toggle('dark',dark);
- document.title='Gabo Services · '+t(names[role])+' · '+t(tabs[section]);
+ document.title=pageLabel(section)+' · '+t(names[role])+' · Gabo Services';
+ $('#dashboard').classList.toggle('account-page',section>=5);
+ preferences.identity();
  $('#role').innerHTML=roles.map((r,i)=>'<option value="'+r+'">'+t(names[i])+'</option>').join('');
  $('#role').value=roles[role];
  $('#role').setAttribute('aria-label',t('Preview workspace|Vista del espacio'));
@@ -442,16 +775,18 @@ function renderHeader(){
  $('#close-menu').setAttribute('aria-label',t('Close menu|Cerrar menú'));
  $('#work-checks')?.remove();
  if(canViewChecks())$('#quick').insertAdjacentHTML('afterend',checks.frame());
- $('#menu-heading').textContent=t('Main menu|Menú principal');
  $('#context').textContent=t(names[role])+' · '+t('Preview|Vista previa');
- $('#heading').textContent=t(['Hiring overview|Contratación','Hiring overview|Contratación','Assigned work|Trabajo asignado','Client overview|Clientes','People operations|Recursos humanos'][role]);
- $('#subtitle').textContent=t(descriptions[role]);
+ $('#heading').textContent=pageLabel(section);
+ $('#subtitle').textContent=pageSummary();
  $('#notice').textContent=t('Sample data only. Changes stay in this tab until you reload.|Datos de ejemplo. Los cambios se conservan hasta que recargues esta pestaña.');
  $('#reset').textContent=t('Reset preview|Restablecer vista');
+ const link=(i,withIcon)=>'<a href="'+url(i)+'"'+(i===section?' aria-current="page"':'')+'>'+(withIcon?icon(keys[i]):'')+pageLabel(i)+'</a>';
+ $('#account-links').setAttribute('aria-label',t('Account and business|Cuenta y negocio'));
+ $('#account-links').innerHTML=link(5,true)+link(6,true);
  for(const id of ['side','quick']){
   const nav=$('#'+id);
   nav.setAttribute('aria-label',t(id==='side'?'Main menu|Menú principal':'Workspace sections|Secciones'));
-  nav.innerHTML=keys.map((k,i)=>'<a href="'+url(i)+'"'+(i===section?' aria-current="page"':'')+'>'+(id==='side'?icon(k):'')+t(i===2&&role===3?'Clients|Clientes':i===2&&role===2?'Interviews|Entrevistas':tabs[i])+'</a>').join('');
+  nav.innerHTML=keys.slice(0,5).map((k,i)=>link(i,id==='side')).join('');
   if(id==='side'&&canViewChecks())nav.insertAdjacentHTML('beforeend',checks.menu());
  }
 }
@@ -499,6 +834,7 @@ function directory(rows,opened){
 }
 function panels(opened){
  if(canViewChecks())checks.update();
+ if(section>=5)return preferences.render();
  const rows=visible(),g=group();
  let html='';
  if(section===0){
@@ -579,7 +915,7 @@ function route(){
   $('#heading').focus({preventScroll:true});
  }else{
   document.title='Gabo Services · '+(account?'Account preview':'HR workspaces');
-  if(account){mode(key==='signup');$('#workspace-select').value=roles[role]}
+  if(account){mode(key==='signup');$('#workspace-select').value=roles[role];preferences.syncSample()}
  }
  if(['platform','audiences','workspaces','plans','about'].includes(view))document.getElementById(view).scrollIntoView();
  else window.scrollTo(0,0);
@@ -598,7 +934,7 @@ document.addEventListener('click',event=>{
   if(b.id==='theme')dark=!dark;else es=!es;
   renderHeader();panels(open?Number(open.id.slice(4)):undefined);
  }
- if(b.id==='reset'){checks.reset();reset();panels()}
+ if(b.id==='reset'){checks.reset();reset();preferences.reset();renderHeader();panels()}
  if(d.advance!==undefined||d.assign!==undefined)change(all()[Number(d.advance??d.assign)],d.assign!==undefined);
  if(d.client!==undefined){filter=Number(d.client);location.hash=url(1)}
 });
@@ -612,12 +948,15 @@ $('#panels').addEventListener('change',e=>{
 });
 $('#panels').addEventListener('submit',e=>{
  e.preventDefault();
- const f=e.target,r=all()[Number(f.dataset.meeting)];
+ const f=e.target;
+ if(!f.hasAttribute('data-meeting'))return;
+ const r=all()[Number(f.dataset.meeting)];
  if(!r||permitted(r)!==3)return;
  const date=f.elements.date.value;
  if(!Number.isFinite(Date.parse(date)))return;
  change(r,false,{date,kind:f.elements.kind.selectedIndex});
 });
+$('#workspace-select').onchange=preferences.syncSample;
 $('#account-form').onsubmit=e=>{e.preventDefault();location.hash='dashboard/'+$('#workspace-select').value};
 $('#role').onchange=e=>{location.hash='dashboard/'+e.target.value};
 window.addEventListener('hashchange',route);
