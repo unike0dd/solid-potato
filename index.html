@@ -249,7 +249,7 @@ body:has(dialog[open]){overflow:hidden}
 <nav id="side"></nav><a href="#plans" class="exit"></a></div></dialog>
 <div class="frame content">
 <div class="intro"><div id="context"></div><h1 tabindex="-1" id="heading"></h1><p id="subtitle"></p></div>
-<nav id="quick"></nav><section id="work-checks"></section><div id="panels"></div>
+<nav id="quick"></nav><div id="panels"></div>
 <footer class="fine"><span id="notice"></span><button id="reset" class="link"></button></footer>
 </div></div>
 </main><footer class="footer">Gabo Services · Human opportunity, clearly connected.</footer>
@@ -311,6 +311,7 @@ $('#workspace-grid').innerHTML=[['smb','Growing SMBs','Preview Owner, Manager an
 
 // Public preview only. Compute workspace signals from the visible sample rows.
 // Network counters stay unavailable until a user explicitly opens an example.
+const canViewChecks=()=>!$('#dashboard').hidden && ['smb','independentHR','hrpro'].includes(roles[role]);
 function workspaceChecks(source,openItem){
  let active='',examples=false,seen=new Set();
  const kinds=['transit','traffic','notifications'];
@@ -330,7 +331,7 @@ function workspaceChecks(source,openItem){
   return '<div class="wc-menu"><strong>'+label()+'</strong>'+kinds.map((k,i)=>command(k,glyph(i)+labels()[i],'data-jump-check')).join('')+'</div>';
  }
  function update(){
-  const host=root();if(!host)return;
+  const host=root();if(!host||!canViewChecks())return;
   const {rows,actions,scope,surface}=source();
   const notices=rows.filter(r=>r.notice).sort((a,b)=>b.at-a.at);
   const unread=notices.filter(r=>!seen.has(r.key));
@@ -370,7 +371,8 @@ function workspaceChecks(source,openItem){
  function clear(){active='';examples=false}
  function reset(){clear();seen.clear()}
  document.addEventListener('click',e=>{
-  const b=e.target.closest('button[data-check]');if(!b)return;
+  const b=e.target.closest('button[data-check]');
+  if(!b||!canViewChecks()||!b.closest('#work-checks,#side .wc-menu'))return;
   const cmd=b.dataset.check,previous=active,jump=b.hasAttribute('data-jump-check');
   if(jump)closeCheckMenu();
   if(kinds.includes(cmd)){active=jump||active!==cmd?cmd:'';examples=false}
@@ -401,11 +403,6 @@ function employerSignals(){
   let notice='';
   if(role===0&&s===5)notice=t('Final approval required|Falta la aprobación final');
   if(role===0&&s===7)notice=t('Onboarding started|Incorporación iniciada');
-  if(role===1&&s===4)notice=t('Selection requested|Selección solicitada');
-  if(role===1&&s===6)notice=t('Ready for onboarding|Listo para la incorporación');
-  if(role===1&&s<4&&!r.assigned)notice=t('Assign to Staff|Asignar al personal');
-  if(role===2&&s<4)notice=t(['New assignment|Nueva asignación','Review in progress|Revisión en curso','Schedule interview|Programar entrevista','Interview follow-up|Seguimiento de entrevista'][s]);
-  if(role===2&&s>=6)notice=t(states[s]);
   if(role>=3)notice=t(['New application|Nueva solicitud','Review in progress|Revisión en curso','Schedule interview|Programar entrevista','Interview follow-up|Seguimiento de entrevista','Selection requested|Selección solicitada','Approval required|Falta la aprobación','Placement confirmed|Colocación confirmada','Onboarding started|Incorporación iniciada'][s]);
   return {id:r.id,name:r.name+(role===3?' · '+clients[r.client]:''),state:s===0?t(jobs[r.id]):t(states[s]),notice,at:last?.at,key:[role,r.id,s,last?.at].join('-')};
  });
@@ -442,7 +439,8 @@ function renderHeader(){
  $('#menu').setAttribute('aria-label',t('Open menu|Abrir menú'));
  $('#close-menu').innerHTML=icon('back');
  $('#close-menu').setAttribute('aria-label',t('Close menu|Cerrar menú'));
- $('#work-checks').setAttribute('aria-label',t('Workspace checks|Controles del espacio'));
+ $('#work-checks')?.remove();
+ if(canViewChecks())$('#quick').insertAdjacentHTML('afterend',checks.frame());
  $('#menu-heading').textContent=t('Main menu|Menú principal');
  $('#context').textContent=t(names[role])+' · '+t('Preview|Vista previa');
  $('#heading').textContent=t(['Hiring overview|Contratación','Hiring overview|Contratación','Assigned work|Trabajo asignado','Client overview|Clientes','People operations|Recursos humanos'][role]);
@@ -453,7 +451,7 @@ function renderHeader(){
   const nav=$('#'+id);
   nav.setAttribute('aria-label',t(id==='side'?'Main menu|Menú principal':'Workspace sections|Secciones'));
   nav.innerHTML=keys.map((k,i)=>'<a href="'+url(i)+'"'+(i===section?' aria-current="page"':'')+'>'+(id==='side'?icon(k):'')+t(i===2&&role===3?'Clients|Clientes':i===2&&role===2?'Interviews|Entrevistas':tabs[i])+'</a>').join('');
-  if(id==='side')nav.insertAdjacentHTML('beforeend',checks.menu());
+  if(id==='side'&&canViewChecks())nav.insertAdjacentHTML('beforeend',checks.menu());
  }
 }
 function taskPanel(){
@@ -499,7 +497,7 @@ function directory(rows,opened){
  return '<section class="box"><h2>'+t('Team responsibilities|Responsabilidades del equipo')+'</h2>'+names.slice(0,3).map((n,i)=>info(t(n),t(descriptions[i]))).join('')+'<p>'+t('Only the Owner can invite Managers and Staff. Invitations are disabled in this preview.|Solo el propietario puede invitar a gerentes y personal. Las invitaciones están deshabilitadas en esta vista.')+'</p></section>';
 }
 function panels(opened){
- checks.update();
+ if(canViewChecks())checks.update();
  const rows=visible(),g=group();
  let html='';
  if(section===0){
@@ -557,6 +555,8 @@ function mode(signup){
 }
 function route(){
  closeMenu();checks.clear();
+ $('#work-checks')?.remove();
+ $('#side .wc-menu')?.remove();
  const [view,key,part]=location.hash.slice(1).split('/');
  const dashboard=view==='dashboard',account=view==='account';
  if(dashboard&&!roles.includes(key)){
@@ -570,6 +570,7 @@ function route(){
  document.documentElement.lang='en';
  $('.mobile-menu').open=false;
  if(dashboard){
+  if(roles[role]!==key)checkTarget=undefined;
   role=roles.indexOf(key);
   section=Math.max(0,keys.indexOf(part));
   if(section!==1||role!==3)filter=-1;
