@@ -19,12 +19,18 @@ jobs:
           const vm = require('node:vm');
           const html = fs.readFileSync('index.html', 'utf8');
           for (const id of ['home','account','dashboard']) assert.ok(html.includes('id="' + id + '"'), 'Missing view: ' + id);
-          assert.deepEqual([...html.matchAll(/<(?:script|link|img)\b[^>]+(?:src|href)="([^"]+)"/gi)].map(match => match[1]), ['purge/exec-professionals-meeting.png']);
+          assert.deepEqual([...html.matchAll(/<(?:script|link|img)\b[^>]+(?:src|href)="([^"]+)"/gi)].map(match => match[1]), ['assets/responsive/layout.css', 'assets/responsive/layout.js', 'purge/exec-professionals-meeting.png']);
           assert.ok(fs.existsSync('purge/exec-professionals-meeting.png'), 'Hero image is missing');
           for (const match of html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) new vm.Script(match[1]);
-          const active = fs.readdirSync('.').filter(name => name !== 'index.html' && name !== 'purge' && name !== '.github' && name !== '.git');
+          const responsive = ['layout.css', 'layout.js', 'mobile.js', 'tablet.js', 'laptop.js'];
+          assert.deepEqual(fs.readdirSync('assets/responsive').sort(), responsive.sort());
+          for (const file of responsive) {
+            const path = 'assets/responsive/' + file;
+            assert.ok(fs.lstatSync(path).isFile() && fs.statSync(path).size > 0, 'Missing asset: ' + path);
+          }
+          const active = fs.readdirSync('.').filter(name => name !== 'index.html' && name !== 'assets' && name !== 'purge' && name !== '.github' && name !== '.git');
           assert.deepEqual(active, [], 'Unexpected root entries: ' + active.join(', '));
-          console.log('PASS: one self-contained root page with landing, account and dashboard views');
+          console.log('PASS: one responsive root page with landing, account and dashboard views');
           NODE
   deploy:
     if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
@@ -45,6 +51,8 @@ jobs:
           cp index.html _site/index.html
           mkdir -p _site/purge
           cp purge/exec-professionals-meeting.png _site/purge/exec-professionals-meeting.png
+          mkdir -p _site/assets/responsive
+          cp assets/responsive/{layout.css,layout.js,mobile.js,tablet.js,laptop.js} _site/assets/responsive/
           touch _site/.nojekyll
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
