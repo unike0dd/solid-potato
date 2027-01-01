@@ -407,7 +407,7 @@ function employerSignals(){
   if(role===2&&s<4)notice=t(['New assignment|Nueva asignación','Review in progress|Revisión en curso','Schedule interview|Programar entrevista','Interview follow-up|Seguimiento de entrevista'][s]);
   if(role===2&&s>=6)notice=t(states[s]);
   if(role>=3)notice=t(['New application|Nueva solicitud','Review in progress|Revisión en curso','Schedule interview|Programar entrevista','Interview follow-up|Seguimiento de entrevista','Selection requested|Selección solicitada','Approval required|Falta la aprobación','Placement confirmed|Colocación confirmada','Onboarding started|Incorporación iniciada'][s]);
-  return {id:r.id,name:r.name+(role===3?' · '+clients[r.client]:''),state:t(states[s]),notice,at:last?.at,key:[role,r.id,s,last?.at].join('-')};
+  return {id:r.id,name:r.name+(role===3?' · '+clients[r.client]:''),state:s===0?t(jobs[r.id]):t(states[s]),notice,at:last?.at,key:[role,r.id,s,last?.at].join('-')};
  });
  return {scope:t(names[role])+(role===3&&filter>=0?' · '+clients[filter]:''),surface:role<3?'SMB':t(names[role]),rows,
   actions:activity.map(e=>({id:e.id,name:all()[e.id].name,state:t(names[e.actor])+' · '+t(e.message),at:e.at}))};
